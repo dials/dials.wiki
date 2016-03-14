@@ -104,8 +104,4 @@ Step 8: Jenkins
 ==============
 Go to http://jenkins.diamond.ac.uk:8080/view/DIALS/ and trigger the ```DIALS 1.1 Build```. This will take a few hours. If all goes well this will automatically trigger the ```DIALS 1.1 Test``` job. But you already ran the tests, so there should not be any surprises. Right? Files are then published by the ```DIALS 1.1 Upload``` job.
 
-Step 9: Tag release on Github
-===========================
-Go to https://github.com/dials/dials/releases/new. Choose ```release-1.1``` as target. Copy and paste the description eg. from the merge commit. Click ```Publish release```
-
 That's it.
