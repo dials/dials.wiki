@@ -73,7 +73,7 @@ Step 4: Build and run tests
 =========================
 This is important, because the Jenkins tests will only run _after_ your changes are deployed.
 
-Get ```dials_regression``` (r1309), ```phenix_regression``` (r3700), ```xia2_regression``` (branch ```dials-1.1```). Go to your ```build``` directory and run ```make reconf```
+Get ```dials_regression``` (r1309), ```phenix_regression``` (r3704), ```xia2_regression``` (branch ```dials-1.1```). Go to your ```build``` directory and run ```make reconf```
 
 To run the tests:
 ```
