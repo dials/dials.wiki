@@ -1,6 +1,6 @@
 Development
 -----------
-[[How do I get my commit into the next point release?|patch-point-release]]
+[[How do I get my commit into the next point release?]]
 
 Release process
 ----------------
