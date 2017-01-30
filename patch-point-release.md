@@ -1,0 +1,24 @@
+Currently we [release a new version of DIALS](https://github.com/dials/dials/releases/) on average every 3 months, with the schedule somewhat correlated to the Diamond Light Source operations calendar. Sometimes there is a need to distribute changes on a faster time-scale, and for this we have point releases (e.g. 1.2.**3**). These happen when needed, and are not on any specific schedule.
+
+To get your commit into the next point release it needs to go into a special branch named _dials-next_, in which we collect commits between point releases.
+
+For DIALS and xia2
+-------------------
+First, commit and push your changes to the master branch as usual.
+
+After pushing your changes make a note of the commit id. (You can, eg. get the last three commit ids with ```git log -3```)
+
+You then need to switch to the ```dials-next``` branch. Because this branch is a bit odd (it will jump between releases) the best way to get to a clean state is ```git fetch; git checkout dials-next; git reset --hard origin/dials-next```.
+
+Now you can choose which commits you want to go into the next point release. For each commit run
+```git cherry-pick 1234567890abcdef``` - of course replacing the commit id with the one you noted earlier.
+If you want to copy multiple commits you need to run the command multiple times, and in the order you want the commits to be in.
+
+When you are done push the changes with ```git push``` (if you get any conflicts at this stage ```git pull --rebase; git push``` should do the trick), and then you can go back to the master branch with ```git checkout master```.
+
+The changes should then be picked up and tested by Jenkins.
+
+For CCTBX
+----------
+
+tbd
