@@ -24,6 +24,6 @@ For CCTBX
 It is minimally more complex with the [CCTBX repository](https://github.com/cctbx/cctbx_project), as we do not clobber the CCTBX project repository with DIALS release branches. The _dials-next_ branch lives inside a [DIALS copy of the CCTBX repository](https://github.com/dials/cctbx). To get access to this repository go to your normal ```cctbx_project``` directory and run 
 ```git remote add dials git@github.com:dials/cctbx.git```. You only need to do this once.
 
-To get a clear dials-next branch here, run ```git fetch; git checkout dials-next; git reset --hard dials/dials-next``` (note: above it was **origin**/dials-next).
+To get a clear dials-next branch here, run ```git fetch dials; git checkout dials-next; git reset --hard dials/dials-next``` (note: above it was **origin**/dials-next).
 
 Then follow the remaining steps as above.
