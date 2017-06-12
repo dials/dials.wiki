@@ -85,7 +85,7 @@ Grab a cup of tea. While you are waiting you can start the next step, namely
 
 Step 5: Initiate pull requests
 ============================
-Go to the branch page of each repository you modified. For your convenience they are: [```cctbx```](https://github.com/xia2/cctbx/branches) [```dials```](https://github.com/dials/dials/branches) [```xia2```](https://github.com/xia2/xia2/branches) [```xia2 regression```](https://github.com/xia2/xia2_regression/branches)
+Go to the branch page of each repository you modified. For your convenience they are: [```cctbx```](https://github.com/dials/cctbx/branches) [```dials```](https://github.com/dials/dials/branches) [```xia2```](https://github.com/xia2/xia2/branches) [```xia2 regression```](https://github.com/xia2/xia2_regression/branches)
 
 Click on the ```New pull request``` button next to each of the branches you created. On the next page in the top left corner choose ```dials-1.1``` as the **base** branch (for the ```dials``` repository this is called ```release-1.1```). Your branch name will be shown next to it as the **compare** branch.
 
