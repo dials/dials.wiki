@@ -2,8 +2,14 @@ Currently we [release a new version of DIALS](https://github.com/dials/dials/rel
 
 To get your commit into the next point release it needs to go into a special branch named _dials-next_, in which we collect commits between point releases.
 
-For DIALS and xia2
--------------------
+Lazy version
+-------------
+Make sure that there is an issue relating to your commit, and that the commit comment refers to the issue.
+Then mark the issue with the label *this-should-go-into-the-next-point-release*, which is available in the [dials](https://github.com/dials/dials/issues?q=label%3Athis-should-go-into-the-next-point-release) and [xia2](https://github.com/xia2/xia2/issues?q=label%3Athis-should-go-into-the-next-point-release) repository.
+$Someone will then pick up the change for the next point release.
+
+If you know what you are doing - DIALS and xia2
+------------------------------------------------
 First, commit and push your changes to the master branch as usual.
 
 After pushing your changes make a note of the commit id. (You can, eg. get the last three commit ids with ```git log -3```)
