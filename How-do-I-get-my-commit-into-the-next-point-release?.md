@@ -6,7 +6,7 @@ Lazy version
 -------------
 Make sure that there is an issue relating to your commit, and that the commit comment refers to the issue.
 Then mark the issue with the label *this-should-go-into-the-next-point-release*, which is available in the [dials](https://github.com/dials/dials/issues?q=label%3Athis-should-go-into-the-next-point-release) and [xia2](https://github.com/xia2/xia2/issues?q=label%3Athis-should-go-into-the-next-point-release) repository.
-$Someone will then pick up the change for the next point release.
+$SOMEONE will then pick up the change for the next point release. Clearly doing it yourself is a better idea as it does not depend on $SOMEONE noticing...
 
 If you know what you are doing - DIALS and xia2
 ------------------------------------------------
