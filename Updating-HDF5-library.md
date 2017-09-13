@@ -13,5 +13,5 @@ HDF5_DIR=$(libtbx.show_build_path)/../base dials.python -m pip install h5py --no
 
 To show the installed versions of the HDF5 library and h5py:
 ```
-dials.python -c "import h5py; print h5py.version.hdf5_version; print h5py.__version__
+dials.python -c "import h5py; print h5py.version.hdf5_version; print h5py.__version__"
 ```
