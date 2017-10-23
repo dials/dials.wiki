@@ -1,12 +1,50 @@
-# Background
+## Why pytest?
+Have a read through [[some background information about what pytest does, and why we are using it|Why pytest?]]
 
-# Writing tests
+## Running tests with libtbx
 
-# Running tests
+Because there is a [[two-way compatibility layer|Why pytest?#enabling-pytests-for-a-cctbx-module]] in place you can continue to use ```libtbx.run_tests_parallel```, and it will pick up new style tests automatically. 
 
-# Advanced stuff
+## Running tests with pytest
 
-## My test requires dials_regression
+Alternatively you can simply run ```pytest``` in the ```modules/dials``` (or ```modules/xia2```) directory, and this will pick up libtbx tests as well. Because libtbx tests clutter the working directory you may end up with some ```tmp*``` directories that you may want to delete at some point.
+
+### Run fewer tests
+With ```pytest``` you can run a subset of tests. If you run ```pytest``` in a subdirectory then it will only pick up tests from that subdirectory (and no libtbx tests).
+cd 
+To only run tests from certain files use ```pytest $file $file [..]```.
+
+### Why are tests skipped?
+Run ```pytest -rs```.
+Some tests may be disabled by default because they take a long time to run. 
+Other tests may require other modules or third-party software that is not available.
+
+### Run tests in parallel
+When you run ```pytest``` you will notice that it only runs one test at a time.
+The equivalent of ```libtbx.run_tests_parallel nproc=$n``` is ```pytest -n $n```.
+You may need to run ```libtbx.python -m pip install pytest-xdist``` once.
+
+### Help, some test failed
+Run ```pytest --pdb``` to get a debug console on test failures.
+
+You can use ```-x``` to stop pytest after the first test failure or ``--maxfail=$n``` to stop after _$n_ test failures.
+
+After you fixed the problem you run ```pytest --lf``` to only rerun the failed tests.
+Or run ```pytest --ff``` to run all tests, but the previously failed tests first.
+
+### libtbx used to tell me which tests take a long time
+Run ```pytest --duration=10``` to show the 10 slowest steps (which may include setup/teardown times).
+
+### I want to do test-driven development and have my tests run whenever I change a file
+Check out the ```ptw``` command.
+
+
+## Writing tests
+Basically, name your test files ```test_*.py``` and your functions ```test_*()``` and then use ```asserts```.
+
+Here are some more advanced things you can do in pytests:
+
+### My test requires dials_regression (xia2_regression, ...)
 Use the ```dials_regression``` fixture:
 ```python
 def test_only_runs_when_dials_regression_is_present(dials_regression):
@@ -16,6 +54,60 @@ Simply add an argument named 'dials_regression' to your test function.
 When the test is run this is replaced with a string containing the full path to the dials regression directory.
 If dials_regression is not present then the test is skipped.
 
-## I need a temporary directory
+Other available fixtures: ```xia2_regression```, ```xia2_regression_build``` (for the directory ```build/xia2_regression```)
 
-## My test takes a lot of time
+### I need a temporary directory for my test
+Use the ```tmpdir``` fixture:
+```python
+def test_requires_a_temporary_directory(tmpdir):
+  print("This is my temporary directory: %s" % tmpdir.strpath)
+```
+By adding an argument named 'tmpdir' to your test function you are passed a unique, existing temporary directory as a [```py.path.local``` object](http://py.readthedocs.io/en/latest/path.html#py-path-local-local-file-system-path). You can get the path as a string via the ```.strpath``` attribute, as shown above.
+
+It may be worth checking if you actually need the path as a string though. [```py.path``` objects](http://py.readthedocs.io/en/latest/path.html#py-path) have a ton of interesting methods, for example:
+```python
+with tmpdir.as_cwd():
+  # temporarily change the current directory
+# go back to original location
+
+assert (tmpdir / 'modules' / 'dials') == tmpdir.join('modules', 'dials')
+# look familiar?
+
+tmpdir.join('some', 'new', 'path', 'filename.txt').write('data', ensure=True)
+# write data to a file, creating missing directories if required
+
+assert 'data' == tmpdir.join('some', 'new', 'path', 'filename.txt').read()
+# read from file
+
+assert tmpdir.check(dir=1)
+# check that location exists and is a directory
+```
+
+### My test takes a lot of time and slows everyone down
+In ```xia2``` we mark such tests as slow tests:
+```python
+import pytest
+@pytest.mark.slow
+def test_millennium_bug():
+  import time
+  time.sleep(1000 * 365.25 * 24 * 3600)
+```
+They are then only run when pytest is called with the ```--runslow``` parameter. The magic for this can be found in [conftest.py](https://github.com/xia2/xia2/blob/master/conftest.py) and can be copied over to DIALS if we want that. Note that slow tests are still run from libtbx.
+
+### My test is broken
+Rather than commenting out the entire test - or maybe worse, convert the python code into a string by adding triple-quotes around the function - please just mark the test as skipped and give a reason why:
+```python
+import pytest
+@pytest.mark.skip('This test does not work, and I don't know why')
+def test_broken():
+  assert False
+```
+This way the test still shows up in the overview, but is marked as skipped with a useful comment. That makes it harder to forget about the test and rediscover it five years later.
+
+If you want to skip a test conditionally you can use:
+```python
+import pytest
+def test_weekend():
+  if get_weekday() in ('Saturday', 'Sunday'):
+    pytest.skip('I do not work on weekends and neither does this test')
+```
