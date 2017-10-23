@@ -11,7 +11,7 @@ Alternatively you can simply run ```pytest``` in the ```modules/dials``` (or ```
 
 ### Run fewer tests
 With ```pytest``` you can run a subset of tests. If you run ```pytest``` in a subdirectory then it will only pick up tests from that subdirectory (and no libtbx tests).
-cd 
+
 To only run tests from certain files use ```pytest $file $file [..]```.
 
 ### Why are tests skipped?
