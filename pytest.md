@@ -57,7 +57,7 @@ If dials_regression is not present then the test is skipped.
 Other available fixtures: ```xia2_regression```, ```xia2_regression_build``` (for the directory ```build/xia2_regression```)
 
 ### I need a temporary directory for my test
-Use the ```tmpdir``` fixture:
+Use the [```tmpdir``` fixture](https://docs.pytest.org/en/latest/tmpdir.html):
 ```python
 def test_requires_a_temporary_directory(tmpdir):
   print("This is my temporary directory: %s" % tmpdir.strpath)
@@ -82,6 +82,26 @@ assert 'data' == tmpdir.join('some', 'new', 'path', 'filename.txt').read()
 assert tmpdir.check(dir=1)
 # check that location exists and is a directory
 ```
+
+Now, if your test uses tmpdir and fails you may want to know where your files ended up.
+If you ran the test through libtbx then this will be somewhere in ```pytest/t???/```. Otherwise it will be in your system temp directory. Pytest will tell you:
+
+```
+============================== FAILURES ===============================
+___________________________ test_something ____________________________
+
+tmpdir = local('/tmp/pytest-of-username/pytest-54/test_something0')
+
+    def test_something(tmpdir):
+>     assert False
+E     assert False
+
+test_thing.py:2: AssertionError
+====================== 1 failed in 0.04 seconds =======================
+```
+You will find the temporary files of the last couple of runs in ```/tmp/pytest-of-username```, pytest will automatically remove directories older than 3 runs.
+
+If you want to have your temporary directories in a different place you can run eg. ```pytest --basetemp=/dls/tmp/$(whoami)/pytest``` (NB: existing contents of the given directory **will be deleted!**)
 
 ### My test takes a lot of time and slows everyone down
 In ```xia2``` we mark such tests as slow tests:
