@@ -1,5 +1,3 @@
-# Why pytest?
-
 The libtbx testing framework works, but has not seen much development over the past few years. As a result it misses many features that other modern testing frameworks offer.
 
 A few of the limitations:
