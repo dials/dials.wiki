@@ -4,13 +4,15 @@ To get your commit into the next point release it needs to go into a special bra
 
 Lazy version
 -------------
-Make sure that there is an issue relating to your commit, and that the commit comment refers to the issue.
-Then mark the issue with the label *this-should-go-into-the-next-point-release*, which is available in the [dials](https://github.com/dials/dials/issues?q=label%3Athis-should-go-into-the-next-point-release) and [xia2](https://github.com/xia2/xia2/issues?q=label%3Athis-should-go-into-the-next-point-release) repository.
-$SOMEONE will then pick up the change for the next point release. Clearly doing it yourself is a better idea as it does not depend on $SOMEONE noticing...
+Please go to the [point release updates project](https://github.com/dials/dials/projects/6) and add either a note (which MUST include a link to the relevant commit on the master branch), or an issue (where your commit comment MUST refer to the issue) to the _"To Do"_ column. This can refer to dials, cctbx, or xia2 commits. The note/issue should ideally also include a 1-line-summary of the change for release notes. (And no, _"bugfix"_ is not acceptable.)
+
+$SOMEONE will then pick up the change for the next point release.
 
 If you know what you are doing - DIALS and xia2
 ------------------------------------------------
 First, commit and push your changes to the master branch as usual.
+
+Then, as above, go to the [point release updates project](https://github.com/dials/dials/projects/6) and add either a note (which MUST include a link to the relevant commit on the master branch), or an issue (where your commit comment MUST refer to the issue) to the _"To Do"_ column. This can refer to dials, cctbx, or xia2 commits.
 
 After pushing your changes make a note of the commit id. (You can, eg. get the last three commit ids with ```git log -3```)
 
@@ -23,6 +25,8 @@ If you want to copy multiple commits you need to run the command multiple times,
 When you are done push the changes with ```git push``` (if you get any conflicts at this stage ```git pull --rebase; git push``` should do the trick), and then you can go back to the master branch with ```git checkout master```.
 
 The changes should then be picked up and tested by Jenkins.
+
+Now go to the [point release updates project](https://github.com/dials/dials/projects/6) once more and move your note/issue to the _cherry-picked_ column.
 
 For CCTBX
 ----------
