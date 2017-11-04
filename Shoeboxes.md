@@ -1,0 +1,1 @@
+Shoeboxes are little two or three dimensional arrays which correspond to the image pixels around a spot - these may come from spot finding or integration. In addition to the pixel data, they contain a mask (more to follow)
