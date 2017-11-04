@@ -2,4 +2,5 @@
 
 Recipes for using tools from the DIALS toolbox in new and interesting ways... 
 
-* Working with [[shoeboxes]]
+* Working with [[reflection shoeboxes|shoeboxes]]
+* Basics of a program using the DIALS tool set
