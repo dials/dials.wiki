@@ -111,3 +111,5 @@ import libtbx.pkg_utils
 libtbx.pkg_utils.require('mock', '>=2.0')
 libtbx.pkg_utils.require('pytest', '>=3')
 ```
+
+Now that you know why pytests are great and have it set up for your module, [[have a look at how you can use pytest in DIALS|pytest]]
