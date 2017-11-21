@@ -115,7 +115,7 @@ def test_millennium_bug():
 They are then only run when pytest is called with the ```--runslow``` parameter. The magic for this can be found in [conftest.py](https://github.com/xia2/xia2/blob/master/conftest.py) and can be copied over to DIALS if we want that. Note that slow tests are still run from libtbx.
 
 ### My test is broken
-Rather than commenting out the entire test - or maybe worse, convert the python code into a string by adding triple-quotes around the function - please just mark the test as skipped and give a reason why:
+Rather than commenting out the entire test - or maybe worse, converting the python code into a string by adding triple-quotes around the function - please just mark the test as skipped and give a reason why:
 ```python
 import pytest
 @pytest.mark.skip('This test does not work, and I don't know why')
