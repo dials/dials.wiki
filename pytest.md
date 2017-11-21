@@ -48,7 +48,7 @@ Here are some more advanced things you can do in pytests:
 Use the ```dials_regression``` fixture:
 ```python
 def test_only_runs_when_dials_regression_is_present(dials_regression):
-  assert dials_regression
+  print("The path to dials_regression is %s" % dials_regression)
 ```
 Simply add an argument named 'dials_regression' to your test function.
 When the test is run this is replaced with a string containing the full path to the dials regression directory.
