@@ -56,6 +56,19 @@ If dials_regression is not present then the test is skipped.
 
 Other available fixtures: ```xia2_regression```, ```xia2_regression_build``` (for the directory ```build/xia2_regression```)
 
+### My test requires this import
+Don't attempt ```try: import ...; except...``` blocks. This is the simple and correct solution:
+```python
+import pytest
+def test_only_runs_when_package_mock_is_installed():
+  mock = pytest.importorskip("mock")
+```
+
+If necessary you can specify a version, too.
+```python
+  mock = pytest.importorskip("mock", minversion="1.0") 
+```
+
 ### I need a temporary directory for my test
 Use the [```tmpdir``` fixture](https://docs.pytest.org/en/latest/tmpdir.html):
 ```python
@@ -69,6 +82,9 @@ It may be worth checking if you actually need the path as a string though. [```p
 with tmpdir.as_cwd():
   # temporarily change the current directory
 # go back to original location
+
+tmpdir.chdir()
+# go there and stay
 
 assert (tmpdir / 'modules' / 'dials') == tmpdir.join('modules', 'dials')
 # look familiar?
@@ -102,6 +118,9 @@ test_thing.py:2: AssertionError
 You will find the temporary files of the last couple of runs in ```/tmp/pytest-of-username```, pytest will automatically remove directories older than 3 runs.
 
 If you want to have your temporary directories in a different place you can run eg. ```pytest --basetemp=/dls/tmp/$(whoami)/pytest``` (NB: existing contents of the given directory **will be deleted!**)
+
+### I need more than one temporary directory for my test
+Chances are that you should split up your test instead. (But pytest does have a fixture for that, too.)
 
 ### My test takes a lot of time and slows everyone down
 In ```xia2``` we mark such tests as slow tests:
