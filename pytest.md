@@ -14,6 +14,8 @@ With ```pytest``` you can run a subset of tests. If you run ```pytest``` in a su
 
 To only run tests from certain files use ```pytest $file $file [..]```.
 
+While developing a test it might be useful to use ```pytest -s $file```, which stops capturing standard output.
+
 ### Why are tests skipped?
 Run ```pytest -rs```.
 Some tests may be disabled by default because they take a long time to run. 
