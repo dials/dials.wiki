@@ -157,6 +157,9 @@ def test_weekend():
 
 Try [```pytest.approx```](https://docs.pytest.org/en/latest/builtin.html#pytest.approx) instead:
 ```python
-  assert approx_equal(cell, [78.6, 78.6, 78.6, 90, 90, 90], eps=1e-1)
+  assert approx_equal(cell, [78.6, 78.6, 78.6, 90, 90, 90], eps=1e-1) # is equivalent to
   assert cell == pytest.approx([78.6, 78.6, 78.6, 90, 90, 90], abs=1e-1)
+
+  assert approx_equal(a, b) # is equivalent to
+  assert a == pytest.approx(b, abs=1e-6)
 ```
