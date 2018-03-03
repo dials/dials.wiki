@@ -1,11 +1,12 @@
 The libtbx testing framework works, but has not seen much development over the past few years. As a result it misses many features that other modern testing frameworks offer.
 
 A few of the limitations:
-* libtbx tests must be registered in a ```run_tests.py```, which means that there are forgotten tests out there. 
+* libtbx tests must be registered in a ```run_tests.py```, which means that [there are forgotten tests out there](https://github.com/dials/dials/issues/506). 
 * Writing tests requires a lot of boilerplace.
 * Together these two lead to a programming anti-pattern where libtbx runs one file with one run() method, which calls 20 test functions, each of which generally test more than one thing.
-* This makes the test output less useful (which test failed exactly, and what was it supposed to do?), especially when combined with basic assertion errors which do not provide much information.
-* libtbx tests are prone to false positives and false negatives: libtbx detects warnings although the test works fine if the output includes words such as 'error' (which is [not a bad word](https://en.wikipedia.org/wiki/Standard_error)) ,and libtbx does not distinguish between skipped and succeeded tests (as of 10/2017).
+* This makes the test output less useful (which test failed exactly, and what was it supposed to do?), especially when combined with basic assertion errors that do not provide much information.
+* libtbx tests are prone to false positives and false negatives: libtbx detects warnings although the test works fine if the output includes words such as 'error' (which is [not a bad word](https://en.wikipedia.org/wiki/Standard_error)), and libtbx does not distinguish between skipped and succeeded tests (as of 10/2017).
+* This means when tests are 'skipped' by commenting out one of the 20 test functions, by returning early, or removing them from ```run_tests``` we may only discover that [years later](https://github.com/cctbx/cctbx_project/issues/11).
 * There is no support for fixtures,
 * or test classes,
 * you can't just rerun only failed tests,
