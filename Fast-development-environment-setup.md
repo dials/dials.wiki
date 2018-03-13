@@ -8,9 +8,7 @@ This downloads all the dependencies in one go and then runs the bootstrap script
 
 Once bootstrap has completed you can run
 ```bash
-git clone git@github.com:xia2/xia2_regression.git modules/xia2_regression
-. build/setpaths.sh
-libtbx.configure xia2_regression
+libtbx.install xia2_regression
 xia2_regression.fetch_test_data_local
 ```
 to set up xia2_regression and dials_regression. Don't forget to
