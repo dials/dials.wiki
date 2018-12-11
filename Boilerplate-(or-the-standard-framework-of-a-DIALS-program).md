@@ -13,6 +13,7 @@ help_message = '''
 A helpful message which explains how the program is run
 '''
 
+# Define the master PHIL scope for this program
 phil_scope = iotbx.phil.parse('''
 output {
   reflections = stronger.pickle
@@ -25,11 +26,14 @@ integer_parameter = 0
 ''')
 
 
-def run(args=None):
+def run(args=None, phil=phil_scope):
   """
-  parse_args(args : [string] = sys.argv[1:])
+  parse_args(args : [string] = sys.argv[1:],
+             phil : [libtbx.phil.scope] = phil_scope)
 
-  Run the script, parsing arguments found in 'args' (default: sys.argv[1:]).
+  Run the script, parsing arguments found in 'args' (default: sys.argv[1:]) 
+  and using the PHIL scope defined in 'phil' (default: phil_scope, 
+  the master PHIL scope for this program).
   """
   import libtbx.load_env
   from libtbx.utils import Sorry
@@ -38,7 +42,7 @@ def run(args=None):
 
   parser = OptionParser(
       usage=usage,
-      phil=phil_scope,
+      phil=phil,
       read_reflections=True,
       read_datablocks=True,
       check_format=False,
