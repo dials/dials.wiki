@@ -33,7 +33,12 @@ integer_parameter = 0
 
 def do_stuff(experiments, reflections, params):
   """Write the behaviour of the program as functions and classes outside run()"""
+  import cPickle as pickle
+  
   log.info('Hello world!')
+  # Include file output here
+  with open(params.output.reflections, 'w') as f:
+    pickle.dump(reflections, f)
 
 
 def run(args=None, phil=phil_scope):
@@ -87,9 +92,7 @@ def run(args=None, phil=phil_scope):
   if len(experiments) != 1:
     sys.exit("Exactly one 1 experiment list required")
 
-  reflections_out, experiments_out = do_stuff(experiments, reflections, params)
-
-  write_out(reflections_out, experiments_out)
+  do_stuff(experiments, reflections, params)
 
 
 if __name__ == '__main__':
