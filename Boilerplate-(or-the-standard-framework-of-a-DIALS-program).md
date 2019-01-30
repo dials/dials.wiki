@@ -12,7 +12,8 @@ from __future__ import absolute_import, division, print_function
 import logging
 import sys
 
-import iotbx.phil
+import dials.util
+import libtbx.phil
 
 
 # Define a logger
