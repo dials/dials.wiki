@@ -16,13 +16,10 @@ import iotbx.phil
 
 
 # Define a logger
-logger = logging.getLogger('dials.logger_name')
-debug, info, warn = logger.debug, logger.info, logger.warning
-
 log = logging.getLogger('dials.logger_name')
 
 # Define the master PHIL scope for this program
-phil_scope = iotbx.phil.parse('''
+phil_scope = libtbx.phil.parse('''
 output {
   reflections = stronger.pickle
     .type = path
@@ -34,7 +31,7 @@ integer_parameter = 0
 ''')
 
 
-def do_stuff(datablocks, reflections, params):
+def do_stuff(experiments, reflections, params):
   # Write the behaviour of the program as functions and classes outside run()
   log.info('Hello world!')
 
@@ -54,16 +51,15 @@ def run(args=None, phil=phil_scope):
   import dials.util.log
   from dials.util.options import OptionParser
   from dials.util.options import flatten_reflections
-  from dials.util.options import flatten_datablocks
   from dials.util.options import flatten_experiments
 
-  usage = "dials.command_name [options] [datablock.json] strong.pickle"
+  usage = "dials.command_name [options] experiments.json strong.pickle"
 
   parser = OptionParser(
       usage=usage,
       phil=phil,
       read_reflections=True,
-      read_datablocks=True,
+      read_experiments=True,
       check_format=False,
       epilog=__doc__)
 
@@ -83,15 +79,15 @@ def run(args=None, phil=phil_scope):
     log.info('The following parameters have been modified:\n%s',
              diff_phil)
 
-  datablocks = flatten_datablocks(params.input.datablock)
+  expermients = flatten_experiments(params.input.experiments)
   reflections = flatten_reflections(params.input.reflections)
 
   if len(reflections) != 1:
     sys.exit("Exactly one reflection file needed")
-  if len(datablocks) != 1:
-    sys.exit("Exactly one 1 datablock required")
+  if len(experiments) != 1:
+    sys.exit("Exactly one 1 experiment list required")
 
-  do_stuff(datablocks, reflections, params)
+  do_stuff(experiments, reflections, params)
 
 
 if __name__ == '__main__':
