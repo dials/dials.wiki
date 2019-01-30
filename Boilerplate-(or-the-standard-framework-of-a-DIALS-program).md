@@ -40,10 +40,12 @@ def do_stuff(experiments, reflections, params):
   else:
     return reflections, None
 
+
 def write_out(reflections, experiments=None):
+  """This needs more thought..."""
   pickle.dump(reflections)
   if experiments:
-    #Pseudo-code
+    # Pseudo-code
     experiments.to_file()
 
 
@@ -98,9 +100,9 @@ def run(args=None, phil=phil_scope):
   if len(experiments) != 1:
     sys.exit("Exactly one 1 experiment list required")
 
-  result = do_stuff(experiments, reflections, params)
+  reflections_out, experiments_out = do_stuff(experiments, reflections, params)
 
-  write_out(*result)
+  write_out(reflections_out, experiments_out)
 
 
 if __name__ == '__main__':
