@@ -91,6 +91,9 @@ def run(args=None, phil=phil_scope):
 
 
 if __name__ == '__main__':
-  run()
+  try:
+    run()
+  except Exception as e:
+    halraiser(e)
 ```
 
