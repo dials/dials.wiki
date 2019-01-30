@@ -38,7 +38,7 @@ def do_stuff(experiments, reflections, params):
   if params.output_experiments:
     return reflections, experiments
   else:
-    return reflections
+    return reflections, None
 
 def write_out(reflections, experiments=None):
   pickle.dump(reflections)
