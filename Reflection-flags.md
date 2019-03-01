@@ -12,7 +12,7 @@ Reflection flags should not be confused with [shoebox pixel masks](shoebox_pixel
 | `predicted`                          | 1 << 0              |   |   |   |
 | `observed`                           | 1 << 1              |   |   |   |
 | `indexed`                            | 1 << 2              |   |   |   |
-| `used_in_refinement`                 | 1 << 3              |   |   |   |
+| `used_in_refinement`                 | 1 << 3              | Reflection used for experimental model refinement  | dials.refine, dials.two_theta_refine  |   |
 | _Unused_                             | 1 << 4              |   |   |   |
 | `strong`                             | 1 << 5              |   |   |   |
 | `reference_spot`                     | 1 << 6              |   |   |   |
@@ -30,7 +30,7 @@ Reflection flags should not be confused with [shoebox pixel masks](shoebox_pixel
 | `bad_shoebox`                        | 1 << 10 \|<br>1 << 11 \|<br>1 << 12 \|<br>1 << 13 \|<br>1 << 14 \|<br>1 << 15 | Composite: The pixel is overloaded _and_ the background _and_ foreground overlap other shoebox(es) _and_ the spot is in a powder ring _and_ the foreground _and_ background both include bad pixels. |   |   |
 | `bad_spot`                           | 〃 | Duplicates `bad_shoebox`. |   |   |
 | `used_in_modelling`                  | 1 << 16             |   |   |   |
-| `centroid_outlier`                   | 1 << 17             |   |   |   |
+| `centroid_outlier`                   | 1 << 17             | Deviation between predicted and observed centroid detected to be an outlier  | dials.refine  | dials.reciprocal_lattice_viewer  |
 | `failed_during_background_modelling` | 1 << 18             |   |   |   |
 | `failed_during_summation`            | 1 << 19             |   |   |   |
 | `failed_during_profile_fitting`      | 1 << 20             |   |   |   |
@@ -39,5 +39,5 @@ Reflection flags should not be confused with [shoebox pixel masks](shoebox_pixel
 | `outlier_in_scaling`                 | 1 << 23             | This reflection was determined as an outlier by the outlier rejection algorithm in scaling, or has a negative scale factor at the end of scaling and hence cannot be considered a good reflection after scaling.  | dials.scale  | dials.scale  |
 | `excluded_for_scaling`               | 1 << 24             | This reflection was excluded for any analysis in scaling due to being in some way unusable (not integrated, bad d-value etc)  | dials.scale  |  dials.scale |
 | `bad_for_scaling`                    | 1 << 22 \|<br>1 << 23 \|<br>1 << 24 | Composite: combination of the three scaling flags. A reflection with this flag should not be used in any post-scaling process |  dials.scale |  dials.scale, dials.export, dials.compute_ &nbsp;&nbsp;delta_cchalf |
-| `excluded_for_refinement`            | 1 << 25             |   |   |   |
+| `excluded_for_refinement`            | 1 << 25             | Reflection was explicitly excluded for experimental model refinement  | dials.refine  |   |
 | `bad_for_refinement`                 | 1 << 17 \|<br>1 << 25 | Composite:  |   |   |
