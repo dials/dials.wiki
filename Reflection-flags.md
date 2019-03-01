@@ -35,9 +35,9 @@ Reflection flags should not be confused with [shoebox pixel masks](shoebox_pixel
 | `failed_during_summation`            | 1 << 19             |   |   |   |
 | `failed_during_profile_fitting`      | 1 << 20             |   |   |   |
 | `bad_reference`                      | 1 << 21             |   |   |   |
-| `user_excluded_in_scaling`           | 1 << 22             |   |   |   |
-| `outlier_in_scaling`                 | 1 << 23             |   |   |   |
-| `excluded_for_scaling`               | 1 << 24             |   |   |   |
-| `bad_for_scaling`                    | 1 << 22 \|<br>1 << 23 \|<br>1 << 24 | Composite:  |   |   |
+| `user_excluded_in_scaling`           | 1 << 22             | This reflection was excluded during scaling analysis based on user-controllable criteria e.g. below resolution cutoff, low partiality. This can also be set by other programs to exclude data for future scaling e.g. upon image range exclusion.  | dials.scale, dials.compute_ &nbsp;&nbsp;delta_cchalf  | dials.scale  |
+| `outlier_in_scaling`                 | 1 << 23             | This reflection was determined as an outlier by the outlier rejection algorithm in scaling, or has a negative scale factor at the end of scaling and hence cannot be considered a good reflection after scaling.  | dials.scale  | dials.scale  |
+| `excluded_for_scaling`               | 1 << 24             | This reflection was excluded for any analysis in scaling due to being in some way unusable (not integrated, bad d-value etc)  | dials.scale  |  dials.scale |
+| `bad_for_scaling`                    | 1 << 22 \|<br>1 << 23 \|<br>1 << 24 | Composite: combination of the three scaling flags. A reflection with this flag should not be used in any post-scaling process |  dials.scale |  dials.scale, dials.export, dials.compute_ &nbsp;&nbsp;delta_cchalf |
 | `excluded_for_refinement`            | 1 << 25             |   |   |   |
 | `bad_for_refinement`                 | 1 << 17 \|<br>1 << 25 | Composite:  |   |   |
