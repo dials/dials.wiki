@@ -23,11 +23,6 @@ To only run tests from certain files use ```pytest $file $file [..]```.
 
 While developing a test it might be useful to use ```pytest -s $file```, which stops capturing standard output.
 
-### Why are tests skipped?
-Run ```pytest -rs```.
-Some tests may be disabled by default because they take a long time to run. 
-Other tests may require other modules or third-party software that is not available.
-
 ### Run tests in parallel
 When you run ```pytest``` you will notice that it only runs one test at a time.
 The equivalent of ```libtbx.run_tests_parallel nproc=$n``` is ```pytest -n $n```.
