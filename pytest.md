@@ -1,13 +1,20 @@
-## Why pytest?
-Have a read through [[some background information about what pytest does, and why we are using it|Why pytest?]]
+## Simple instructions to run all tests for dxtbx, dials, and xia2
+To run tests depending on external data files you need to install the [dials-data](https://pypi.org/project/dials-data/) package by running `libtbx.pip install -U dials-data`.
+For nicer test output you can further `libtbx.pip install pytest-sugar`.
+
+### dials
+Go into the dials module directory and run ```pytest --regression --runslow -n auto```
+
+### xia2
+Go into the xia2 module directory and run ```pytest --regression -n auto```
+If you want to run all xia2 tests, including the full data processing jobs, run ```pytest --regression-full -n auto```
+
+### dxtbx
+Go into the dxtbx module directory and run ```pytest --regression -n auto```
 
 ## Running tests with libtbx
 
-Because there is a [[two-way compatibility layer|Why pytest?#enabling-pytests-for-a-cctbx-module]] in place you can continue to use ```libtbx.run_tests_parallel```, and it will pick up new style tests automatically. 
-
-## Running tests with pytest
-
-Alternatively you can simply run ```pytest``` in the ```modules/dials``` (or ```modules/xia2```) directory, and this will pick up libtbx tests as well. Because libtbx tests clutter the working directory you may end up with some ```tmp*``` directories that you may want to delete at some point.
+There is still a [[two-way compatibility layer|Why pytest?#enabling-pytests-for-a-cctbx-module]] in place for `dials` and `dxtbx`, so you can continue to use ```libtbx.run_tests_parallel```. However you should consider this deprecated now as [[we are moving to pytest|Why pytest?]], and it is no longer supported for `xia2`.
 
 ### Run fewer tests
 With ```pytest``` you can run a subset of tests. If you run ```pytest``` in a subdirectory then it will only pick up tests from that subdirectory (and no libtbx tests).
@@ -46,7 +53,9 @@ Basically, name your test files ```test_*.py``` and your functions ```test_*()``
 
 Here are some more advanced things you can do in pytests:
 
-### My test requires dials_regression (xia2_regression, ...)
+### My test requires dials_regression
+**NOTE: The `dials_regression` fixture is now deprecated, use [`dials_data`](https://pypi.org/project/dials-data/) instead.**
+
 Use the ```dials_regression``` fixture:
 ```python
 def test_only_runs_when_dials_regression_is_present(dials_regression):
@@ -55,8 +64,6 @@ def test_only_runs_when_dials_regression_is_present(dials_regression):
 Simply add an argument named 'dials_regression' to your test function.
 When the test is run this is replaced with a string containing the full path to the dials regression directory.
 If dials_regression is not present then the test is skipped.
-
-Other available fixtures: ```xia2_regression```, ```xia2_regression_build``` (for the directory ```build/xia2_regression```)
 
 ### My test requires this import
 Don't attempt ```try: import ...; except...``` blocks. This is the simple and correct solution:
@@ -123,17 +130,6 @@ If you want to have your temporary directories in a different place you can run 
 
 ### I need more than one temporary directory for my test
 Chances are that you should split up your test instead. (But pytest does have a fixture for that, too.)
-
-### My test takes a lot of time and slows everyone down
-In ```xia2``` we mark such tests as slow tests:
-```python
-import pytest
-@pytest.mark.slow
-def test_millennium_bug():
-  import time
-  time.sleep(1000 * 365.25 * 24 * 3600)
-```
-They are then only run when pytest is called with the ```--runslow``` parameter. The magic for this can be found in [conftest.py](https://github.com/xia2/xia2/blob/master/conftest.py) and can be copied over to DIALS if we want that. Note that slow tests are still run from libtbx.
 
 ### My test is broken
 Rather than commenting out the entire test - or maybe worse, converting the python code into a string by adding triple-quotes around the function - please just mark the test as skipped and give a reason why:
