@@ -37,3 +37,23 @@ It is minimally more complex with the [CCTBX repository](https://github.com/cctb
 To get a clear dials-next branch here, run ```git fetch dials; git checkout dials-next; git reset --hard dials/dials-next``` (note that this is different from the **origin**/dials-next used above).
 
 Then follow the remaining steps as above.
+
+Cherry-picking into 1.14 dxtbx (across repositories)
+----------------------------------------------------
+
+1.14 dxtbx lives in the cctbx_project repository, whereas >1.14 lives in the dxtbx repository. To cherry-pick changes across run one the following in the source repository (dxtbx):
+```bash
+git format-patch HEAD^  # to cherry-pick the latest commit
+
+git format-patch HEAD~4  # to cherry-pick the last 4 commits
+
+git format-patch 111111..222222  # to cherry-pick every commit after 111111 up to and including 222222
+```
+
+This creates a bunch of 0001, 0002, 0003, ... files.
+Go to the target repository (cctbx_project) and
+```bash
+git checkout dials-next
+git pull --rebase
+git am --directory=dxtbx path/to/00*.patch   # --directory adds a common prefix to all patch paths
+```
