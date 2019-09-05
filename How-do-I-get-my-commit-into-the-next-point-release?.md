@@ -49,7 +49,7 @@ git format-patch HEAD~4  # to cherry-pick the last 4 commits
 
 git format-patch 111111..222222  # to cherry-pick every commit after 111111 up to and including 222222
 
-git format-patch -1 <commit>  # to cherry-pick just a single commit
+git format-patch -1 <commit>  # to cherry-pick a specific <commit>
 ```
 
 This creates a bunch of 0001, 0002, 0003, ... files.
