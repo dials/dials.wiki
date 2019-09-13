@@ -48,3 +48,4 @@ Timing report:
 
 This was run on a 40-core Hamilton node. Suspect that most of the time in dials.scale is actually spent exporting MTZ files 🙄
 
+Also "bog standard" data sets are useful: e.g. `/dls/i03/data/2019/cm23003-4/20190911/SmarGon/rotation_calibration1/th1_Oo_Cc_Pp_1_master.h5`
