@@ -17,33 +17,35 @@ See also: https://github.com/dials/dials/projects/13 and https://github.com/dial
 
 Test cases: Absurd fine slicing: /dls/mx-scratch/dials/fine-sliced-insulin - 
 
-`Timing report:`
-   `0.0s   1. ◯     dials.generate_mask (4.3s)`
-   `4.3s   2. ◯     dials.find_spots (30.6m)`
-`1840.6s   3. ◯     dials.detect_blanks (2.6s)`
-`1843.2s   4. ◯     dials.search_beam_position (11.6s)`
-`1854.9s   5. ◯     dials.index (35.9s)`
-`1892.7s   6. ◯     dials.refine_bravais_settings (44.4s)`
-`1940.9s   7. ◯     dials.reindex (1.9s)`
-`1943.3s   8. ◯     dials.reindex (2.5s)`
-`1946.2s   9. ◯     dials.refine (11.7s)`
-`1957.9s  10. ◯     dials.refine (32.2s)`
-`1993.3s  11. ◯     dials.integrate (40.3m)`
-`4412.2s  12. ◯     dials.report (24.0s)`
-`4438.2s  13. ◯     dials.export (18.2m)`
-`5533.3s  14. ◯     dials.symmetry (23.2s)`
-`5556.5s  15. ◯     dials.reindex (5.5s)`
-`5563.6s  16. ◯     dials.scale (17.0m)`
-`6585.7s  17. ◯     xia2.resolutionizer (3.4s)`
-`6589.1s  18. ◯     dials.scale (17.1m)`
-`7615.0s  19. ◯     dials.space_group (4.8s)`
-`7620.6s  20. ◯     dials.export (15.1m)`
-`8524.2s  21. ◯     dials.merge (4.3s)`
-`8532.0s  22. ◯     dials.two_theta_refine (4.2s)`
-`8536.6s  23. ◯     ctruncate (0.6s)`
-`8537.3s  24. ◯     freerflag (0.3s)`
-`8537.5s  25. ◯     freerflag (0.3s)`
-`8543.0s  26. ◯     xia2.report (11.8s)`
+```
+Timing report:
+   0.0s   1. ◯     dials.generate_mask (4.3s)
+   4.3s   2. ◯     dials.find_spots (30.6m)
+1840.6s   3. ◯     dials.detect_blanks (2.6s)
+1843.2s   4. ◯     dials.search_beam_position (11.6s)
+1854.9s   5. ◯     dials.index (35.9s)
+1892.7s   6. ◯     dials.refine_bravais_settings (44.4s)
+1940.9s   7. ◯     dials.reindex (1.9s)
+1943.3s   8. ◯     dials.reindex (2.5s)
+1946.2s   9. ◯     dials.refine (11.7s)
+1957.9s  10. ◯     dials.refine (32.2s)
+1993.3s  11. ◯     dials.integrate (40.3m)
+4412.2s  12. ◯     dials.report (24.0s)
+4438.2s  13. ◯     dials.export (18.2m)
+5533.3s  14. ◯     dials.symmetry (23.2s)
+5556.5s  15. ◯     dials.reindex (5.5s)
+5563.6s  16. ◯     dials.scale (17.0m)
+6585.7s  17. ◯     xia2.resolutionizer (3.4s)
+6589.1s  18. ◯     dials.scale (17.1m)
+7615.0s  19. ◯     dials.space_group (4.8s)
+7620.6s  20. ◯     dials.export (15.1m)
+8524.2s  21. ◯     dials.merge (4.3s)
+8532.0s  22. ◯     dials.two_theta_refine (4.2s)
+8536.6s  23. ◯     ctruncate (0.6s)
+8537.3s  24. ◯     freerflag (0.3s)
+8537.5s  25. ◯     freerflag (0.3s)
+8543.0s  26. ◯     xia2.report (11.8s)
+```
 
 This was run on a 40-core Hamilton node. Suspect that most of the time in dials.scale is actually spent exporting MTZ files 🙄
 
