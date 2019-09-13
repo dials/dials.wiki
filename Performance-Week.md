@@ -10,8 +10,7 @@ Justification:
 3. integration would obviously be nice but …
 4. how we handle stills after we conceptually retired image sets remains to be an issue
 
-2, 4 will be blockers for rolling out DIALS 2.0 for VMXi
-1 should be a relatively easy fix
+2, 4 will be blockers for rolling out DIALS 2.0 for VMXi, 1 should be a relatively easy fix
 
 See also: https://github.com/dials/dials/projects/13 and https://github.com/dials/dials/wiki/Large-datasets
 
