@@ -12,10 +12,6 @@ If you want to run all xia2 tests, including the full data processing jobs, run 
 ### dxtbx
 Go into the dxtbx module directory and run ```pytest --regression -n auto```
 
-## Running tests with libtbx
-
-There is still a [[two-way compatibility layer|Why pytest?#enabling-pytests-for-a-cctbx-module]] in place for `dials` and `dxtbx`, so you can continue to use ```libtbx.run_tests_parallel```. However you should consider this deprecated now as [[we are moving to pytest|Why pytest?]], and it is no longer supported for `xia2`.
-
 ### Run fewer tests
 With ```pytest``` you can run a subset of tests. If you run ```pytest``` in a subdirectory then it will only pick up tests from that subdirectory (and no libtbx tests).
 
@@ -26,7 +22,6 @@ While developing a test it might be useful to use ```pytest -s $file```, which s
 ### Run tests in parallel
 When you run ```pytest``` you will notice that it only runs one test at a time.
 The equivalent of ```libtbx.run_tests_parallel nproc=$n``` is ```pytest -n $n```.
-You may need to run ```libtbx.python -m pip install pytest-xdist``` once.
 
 ### Help, some test failed
 Run ```pytest --pdb``` to get a debug console on test failures.
@@ -44,14 +39,12 @@ Check out the ```ptw``` command.
 
 
 ## Writing tests
-Basically, name your test files ```test_*.py``` and your functions ```test_*()``` and then use ```asserts```.
+Basically, name your test files ```test_*.py``` and your functions ```test_*()``` and then use ```assert```s.
 
 Here are some more advanced things you can do in pytests:
 
 ### My test requires dials_regression
-**NOTE: The `dials_regression` fixture is now deprecated, use [`dials_data`](https://pypi.org/project/dials-data/) instead.**
-
-Use the ```dials_regression``` fixture:
+Really you shouldn't be using `dials_regression` any more. Use [`dials_data`](https://pypi.org/project/dials-data/) instead. Testing on Jenkins may lead to problems if you update dials_regression. If you really have to you can use the ```dials_regression``` fixture:
 ```python
 def test_only_runs_when_dials_regression_is_present(dials_regression):
   print("The path to dials_regression is %s" % dials_regression)
