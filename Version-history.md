@@ -81,5 +81,11 @@ DIALS version | Release&nbsp;date | End of Support | Notes
 1.14.13   | 2019-11-08   | tba            | supported until 2.1 release
 [**2.0**](https://github.com/dials/dials/releases/tag/v2.0.0) | 2019-10-28 |         | Rewrote and renamed many commands, changed output file extensions, experimental Python 3 compatibility
 2.0.1     | 2019-11-05   |                |
-2.0.2     | 2019-11-19   |                |
-2.0.3     | tba          | tba            | supported until 2.1 release
+2.0.2     | 2019-11-19   |                | End of support for MacOS 10.6 builds
+2.0.3     | 2019-12-03   |                |
+2.0.4     | tba          | tba            | supported until 2.1 release
+**2.1** | 2019-12 |         | Python 3 support
+**2.2** / **3.0** | 2020-03 |         | 
+**2.3** / **3.1** | 2020-05 |         | 
+**2.4** / **3.2** | 2020-08 |         | 
+**2.5** / **3.3** | 2020-10 |         | 
