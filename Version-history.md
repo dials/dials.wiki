@@ -86,6 +86,9 @@ DIALS version | Release&nbsp;date | End of Support | Notes
 2.0.4     | 2019-12-11   | 2019-12-17     |
 [**2.1**](https://github.com/dials/dials/releases/tag/v2.1.0) | 2019-12-17 |         | Full Python 3 support
 2.1.1     | 2020-01-14   |                |
+2.1.2     | 2020-01-28   |                |
+2.1.3     | 2020-02-11?  |                | (planned future release)
+2.1.4     | 2020-02-25?  | 2020-03        | (planned future release)
 **2.2**   | 2020-03      |                | Long-term support release, final version to support Python 2
 **3.0**   | 2020-05      |         | 
 **3.1**   | 2020-08      |         | 
