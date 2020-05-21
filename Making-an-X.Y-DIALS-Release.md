@@ -10,6 +10,17 @@ There are several phases of preparing a DIALS major or minor release:
 - Preparing repository branches, tags and commits
 - Updating/creating Jenkins jobs to build and test the release branch
 
+### Table of Contents
+   * [Quick Summary](#quick-summary)
+   * [Repository Tags and Branch Structure](#repository-tags-and-branch-structure)
+   * [Making a Minor Release - Repositories](#making-a-minor-release---repositories)
+      * [Dials](#dials)
+      * [DXTBX](#dxtbx)
+      * [XIA2](#xia2)
+      * [cctbx_project](#cctbx_project)
+   * [Pinned dependencies - annlib, ccp4io, etc](#pinned-dependencies---annlib-ccp4io-etc)
+   * [Update Diamond-internal Jenkins Jobs](#update-diamond-internal-jenkins-jobs)
+
 # Quick Summary
 
 Major repositories are versioned to the release - `cctbx_project`, `dxtbx`, `dials`, `xia2`. Supporting repositories, `ccp4io` etc, only have release branches and exist for the purpose of pinning versions for dials releases.
