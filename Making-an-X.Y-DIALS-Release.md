@@ -1,5 +1,3 @@
-# Making a Major or Minor DIALS release
-
 A major DIALS release is an X.Y release where X or Y is incrementing. For X.Y.Z
 release processes, please see
 https://github.com/dials/dials/wiki/point-release. We call a "Major" release
