@@ -18,7 +18,7 @@ There are several phases of preparing a DIALS major or minor release:
       * [DXTBX](#dxtbx)
       * [XIA2](#xia2)
       * [cctbx_project](#cctbx_project)
-   * [Pinned dependencies - annlib, ccp4io, etc](#pinned-dependencies---annlib-ccp4io-etc)
+      * [Pinned dependencies - annlib, ccp4io, etc](#pinned-dependencies---annlib-ccp4io-etc)
    * [Update Diamond-internal Jenkins Jobs](#update-diamond-internal-jenkins-jobs)
 
 # Quick Summary
@@ -213,7 +213,7 @@ git branch dials-3.0
 git push dials-cctbx -f dials-next dials-3.0
 ```
 
-# Pinned dependencies - annlib, ccp4io, etc
+## Pinned dependencies - annlib, ccp4io, etc
 
 All of the cctbx-required dependencies have copies in the github.com/dials
 organisation namespace. These need to be updated to whatever version is used by
