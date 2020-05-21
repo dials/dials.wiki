@@ -33,5 +33,5 @@ Jenkins
 
 
 
-[[How do I make a release (1.x)|release]]  
+[[How do I make a release (1.x)|Making-an-X.Y-DIALS-Release]]  
 [[How do I make a point release (1.1.x)|point-release]]
