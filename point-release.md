@@ -1,3 +1,5 @@
+(2020 note: This is slightly out-of-date with our current practices, and although the general approach we currently use is similar, the specifics are less useful)
+
 There are a minimum of 22 steps that must be followed meticulously to prepare a point release update.  
 
 Step 1: Create update branches
