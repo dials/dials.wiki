@@ -85,7 +85,7 @@ def run(args=None, phil=phil_scope):
     log.info('The following parameters have been modified:\n%s',
              diff_phil)
 
-  expermients = flatten_experiments(params.input.experiments)
+  experiments = flatten_experiments(params.input.experiments)
   reflections = flatten_reflections(params.input.reflections)
 
   if len(reflections) != 1:
