@@ -73,9 +73,9 @@ def run(args=None, phil=phil_scope):
 
   # Configure the logging
   dials.util.log.config(
-    self.params.verbosity,
-    info=self.params.output.log,
-    debug=self.params.output.debug_log,
+    params.verbosity,
+    info=params.output.log,
+    debug=params.output.debug_log,
   )
 
   # Log the PHIL diff
