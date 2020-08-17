@@ -187,7 +187,7 @@ cd xia2
 libtbx.towncrier --version "0.6.446 (DIALS 3.0.0)" --name xia2
 git commit -m "Towncrier for DIALS 3.0
 
-libtbx.towncrier --version "0.6.446 (DIALS 3.0)" --name xia2"
+libtbx.towncrier --version '0.6.446 (DIALS 3.0)' --name xia2"
 ```
 For XIA2, there is no separate upstream repository so the branches can go to
 the normal xia2/xia2 repository:
@@ -232,7 +232,7 @@ At time of writing this is in place for the repositories:
 
 A rough script to (freshly) checkout each of these and push a dials-3.0 branch is:
 ```
-for dep in annlib cbflib ccp4io ccp4io_adaptbx clipper eigen gui_resources iota tntbx; do
+for dep in annlib annlib_adaptbx cbflib ccp4io ccp4io_adaptbx clipper gui_resources tntbx; do
   if [[ ! -d "$dep" ]]; then git clone git@github.com:dials/$dep; fi
   pushd $dep
   git push origin master:dials-3.0
