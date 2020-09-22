@@ -97,24 +97,21 @@ DIALS version | Release&nbsp;date | End of Support | Notes
 2.2.4     | 2020-05-11   |            |
 2.2.5     | 2020-06-04   |            |
 2.2.6     | 2020-06-17   |            |
-2.2.7     | (2020-07-07) |            | (planned release)
-2.2.8     | (2020-07-21) |            | (planned release)
-2.2.9     | (2020-08-04) |            | (planned release)
-2.2.10    | (2020-08-18) |            | (planned release)
-2.2.11    | (2020-09-08) |            | (planned release)
-2.2.12    | (2020-09-22) |            | (planned release)
-2.2.13    | (2020-10-06) |            | (planned release)
-2.2.14    | (2020-10-20) |            | (planned release)
-2.2.15    | (2020-11-03) |            | (planned release)
-2.2.16    | (2020-11-17) |            | (planned release)
-2.2.17    | (2020-12-01) |            | (planned release)
-2.2.18    | (2020-12-15) | (2020-12-15) | (planned release and end-of-life)
+2.2.7     | 2020-06-30   |            |
+2.2.8     | 2020-07-16   |            |
+2.2.9     | 2020-09-02   |            |
+2.2.10    | (2020-10-06) |            | (possible release)
+2.2.11    | (2020-10-20) |            | (possible release)
+2.2.12    | (2020-11-03) |            | (possible release)
+2.2.13    | (2020-11-17) |            | (possible release)
+2.2.14    | (2020-12-01) |            | (possible release)
+2.2.15    | (2020-12-15) | (2020-12-15) | (possible release and end-of-life)
 [**3.0**](https://github.com/dials/dials/releases/tag/v3.0.0) | 2020-05-27 | | Memory-management improvements, lots of clean-up effort behind the scenes, first Python 3-only (3.6+) release
 3.0.1     | 2020-06-11   |            |
-3.0.2     | (2020-06-22) |            | (planned release)
-3.0.3     | (2020-07-06) |            | (planned release)
-3.0.4     | (2020-07-20) |            | (planned release)
-3.0.5     | (2020-08-03) |            | (planned release)
-3.0.6     | (2020-08-17) | (2020-08)  | (planned release and end-of-life)
-**3.1**   | 2020-08-18ish |            | (planned release)
+3.0.2     | 2020-06-23   |            |
+3.0.3     | 2020-07-06   |            |
+3.0.4     | 2020-07-20   | 2020-08-17 |
+[**3.1**](https://github.com/dials/dials/releases/tag/v3.1.0) | 2020-08-17 | | Support for Python 3.7 and 3.8
+3.1.1     | 2020-09-01   |            |
+3.1.2     | 2020-09-14   | (2020-10)  |
 **3.2**   | 2020-10      |            | (planned release)
