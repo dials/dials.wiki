@@ -254,6 +254,6 @@ Jenkins has several sets of jobs:
    - "DIALS RC * Installer*" - make an installer, then deploy and test in separate location
  * DIALS Release Upload - takes the last built release installers and dumps them into eg https://dials.diamond.ac.uk/diamond_builds/release-2.2.4/
 
-## Extra validation steps
+## Extra validation steps
 - Make sure cctbx_project has the commit https://github.com/dials/cctbx/commit/f217ceb32920ff4547e1cd7b26cb94e9ae3328d0 cherry-picked, to disable a broken test
 - Ensure that the `dials/dials-next` commit has been fast-forwarded to match the `dials-3.x` release branch (this will break the RC tests if not)
