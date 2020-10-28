@@ -44,3 +44,6 @@ This will allow you to get rid of ancient, unsupported, possibly unused director
 
 ## Level 7: Scorched earth
 Ironically this is the easiest one of all. `rm -rf` and then run `bootstrap.py`
+
+## And what about the `miniconda` directory?
+This is a temporary conda environment we use to set up the real `conda_base` environment. The recommendation is to just keep it around and leave it alone, as it will speed up the next time you run `bootstrap base`. However if you are short on disk space you can just delete it - it is not a runtime dependency and will simply be recreated when needed.
