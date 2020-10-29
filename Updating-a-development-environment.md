@@ -1,8 +1,8 @@
-You have installed a DIALS environment. Good job. But someone has already made a change - and you want to have it. So how do you update your environment?
+You have installed a DIALS environment. Good job! But someone has already made a change - and you want to have it. So how do you update your environment?
 
-Note: All of these instructions only apply to installations set up with the DIALS `[bootstrap.py](https://github.com/dials/dials/tree/master/installer)`. If you used the cctbx script then go directly to Level 6 or 7.
+Note: All of these instructions only apply to installations set up with the DIALS [`bootstrap.py`](https://github.com/dials/dials/tree/master/installer). If you used the cctbx script then go directly to Level 6 or 7.
 
-## Level 1: cctbx/dxtbx/dials/xia2 sources
+## Level 1: `cctbx`/`dxtbx`/`dials`/`xia2` sources
 This is something you can (and probably should) do fairly regularly.
 Basically, you go into each of those directories, ie.
 * `modules/cctbx_project`
@@ -10,7 +10,7 @@ Basically, you go into each of those directories, ie.
 * `modules/dials`
 * `modules/xia2`
 and run `git pull --rebase` or an equivalent command.
-Generally this is safe to run, although it is advised to track the `stable` branch in `cctbx_project`. (If you don't know what that means - if you bootstrapped after 2020-07-06 this is already set up for you)
+Generally this is safe to run, although for `cctbx_project` it is advised to track the `stable` branch. (If you don't know what that means - if you bootstrapped after 2020-07-06 this is already set up for you)
 
 This updates all existing python files, but it does not update any C++ code or dispatchers. For that you need to load your environment, go into the `build/` directory and run `make reconf`.
 
