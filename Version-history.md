@@ -114,4 +114,9 @@ DIALS version | Release&nbsp;date | End of Support | Notes
 [**3.1**](https://github.com/dials/dials/releases/tag/v3.1.0) | 2020-08-17 | | Support for Python 3.7 and 3.8
 3.1.1     | 2020-09-01   |            |
 3.1.2     | 2020-09-14   | (2020-10)  |
-**3.2**   | 2020-10      |            | (planned release)
+[**3.2**](https://github.com/dials/dials/releases/tag/v3.2.0) | 2020-10-27 | | Python 3.8 distributed by default
+[3.2.1](https://github.com/dials/dials/releases/tag/v3.2.1)     | 2020-11-09   |            |
+[3.2.2](https://github.com/dials/dials/releases/tag/v3.2.2)     | 2020-11-23   |            |
+[3.2.3](https://github.com/dials/dials/releases/tag/v3.2.3)     | 2020-12-07   |            |
+**3.3**   | 2020-12-21   |            | (planned release)
+
