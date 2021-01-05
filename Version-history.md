@@ -100,12 +100,7 @@ DIALS version | Release&nbsp;date | End of Support | Notes
 2.2.7     | 2020-06-30   |            |
 2.2.8     | 2020-07-16   |            |
 2.2.9     | 2020-09-02   |            |
-2.2.10    | (2020-10-06) |            | (possible release)
-2.2.11    | (2020-10-20) |            | (possible release)
-2.2.12    | (2020-11-03) |            | (possible release)
-2.2.13    | (2020-11-17) |            | (possible release)
-2.2.14    | (2020-12-01) |            | (possible release)
-2.2.15    | (2020-12-15) | (2020-12-15) | (possible release and end-of-life)
+2.2.10    | 2020-11-24   | 2020-12-31 |
 [**3.0**](https://github.com/dials/dials/releases/tag/v3.0.0) | 2020-05-27 | | Memory-management improvements, lots of clean-up effort behind the scenes, first Python 3-only (3.6+) release
 3.0.1     | 2020-06-11   |            |
 3.0.2     | 2020-06-23   |            |
@@ -113,11 +108,11 @@ DIALS version | Release&nbsp;date | End of Support | Notes
 3.0.4     | 2020-07-20   | 2020-08-17 |
 [**3.1**](https://github.com/dials/dials/releases/tag/v3.1.0) | 2020-08-17 | | Support for Python 3.7 and 3.8
 3.1.1     | 2020-09-01   |            |
-3.1.2     | 2020-09-14   | (2020-10)  |
+3.1.2     | 2020-09-14   | 2020-10-27 |
 [**3.2**](https://github.com/dials/dials/releases/tag/v3.2.0) | 2020-10-27 | | Python 3.8 distributed by default
-[3.2.1](https://github.com/dials/dials/releases/tag/v3.2.1)     | 2020-11-09   |            |
-[3.2.2](https://github.com/dials/dials/releases/tag/v3.2.2)     | 2020-11-23   |            |
-[3.2.3](https://github.com/dials/dials/releases/tag/v3.2.3)     | 2020-12-07   |            |
-**3.3**   | 2021-01-04   |            | (planned release)
+[3.2.1](https://github.com/dials/dials/releases/tag/v3.2.1)   | 2020-11-09 | |
+[3.2.2](https://github.com/dials/dials/releases/tag/v3.2.2)   | 2020-11-23 | |
+[3.2.3](https://github.com/dials/dials/releases/tag/v3.2.3)   | 2020-12-07 | 2021-01-04 |
+[**3.3**](https://github.com/dials/dials/releases/tag/v3.3.0) | 2021-01-04 | | 
 **3.4**   | ~2021-03-15  |            | (planned release)
 **3.5**   | ~2021-05-24  |            | (planned release)
