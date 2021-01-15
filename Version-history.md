@@ -1,4 +1,4 @@
-DIALS version | Release&nbsp;date&nbsp; | End of &nbsp;&nbsp;&nbsp;Support&nbsp;&nbsp;&nbsp; | Notes
+DIALS version | Release&nbsp;date&nbsp; | End of &nbsp;&nbsp;&nbsp;&nbsp;Support&nbsp;&nbsp;&nbsp;&nbsp; | Notes
 --------------| ----------------------- | -------------- | -------
 **3.5**   | ~2021-05-24  |            | (planned release)
 **3.4**   | ~2021-03-15  |            | (planned release)
