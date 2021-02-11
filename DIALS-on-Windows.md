@@ -1,0 +1,92 @@
+We are working towards full support for DIALS on Windows. This page provides instructions for building and testing a developer install.
+
+## Dependencies
+- Install git from https://git-scm.com/download/win
+- Install Python from the Microsoft Store, currently Python 3.9.1
+- Install Visual Studio 2019 Community edition from https://visualstudio.microsoft.com/vs/community/
+
+This was tested with VS2019 installer `vs_community__1719487712.1612278598.exe`. During set up select "Desktop development with C++". This provides:
+> :heavy_check_mark: C++ core desktop features
+>
+> :heavy_check_mark: IntelliCode
+
+and a pre-selected list of optional extras:
+
+> :heavy_check_mark: MSVC v142 - VS 2019 C++ x64/x86 build tools (v14.28)
+>
+> :heavy_check_mark: Windows 10 SDK (10.0.18362.0)
+>
+> :heavy_check_mark: Just-In-Time debugger
+>
+> :heavy_check_mark: C++ profiling tools
+>
+> :heavy_check_mark: C++ CMake tools for Windows
+>
+> :heavy_check_mark: C++ ATL for latest v142 build tools (x86 & x64)
+>
+> :heavy_check_mark: Test Adapter for Boost.Test
+>
+> :heavy_check_mark: Test Adapter for Google Test
+>
+> :heavy_check_mark: Live Share
+>
+> :heavy_check_mark: C++ AddressSanitizer (Experimental)
+
+In addition the following options were selected:
+> :heavy_check_mark: MSVC v141 - VS 2017 C++ x64/x86 build tools (v14.16)
+>
+> :heavy_check_mark: MSVC v140 - VS 2015 C++ build tools (v14.00)
+
+## Build
+
+To build from the command line, use the "Developer Command Prompt for VS 2019", which has the environments set up correctly (there is also a PowerShell version, which was not tested here). In a fresh directory, obtain the `bootstrap.py` script:
+
+```
+wget -v https://raw.githubusercontent.com/dials/dials/master/installer/bootstrap.py -outfile bootstrap.py
+```
+
+and now simply run it with Python:
+```
+python.exe .\bootstrap.py
+```
+this should run to completion with the message
+```
+Bootstrap success: update, base, build
+```
+
+## Tests
+Set up the DIALS environment in the console by running
+```
+dials.bat
+```
+If you have access to the DIALS regression data, ensure this is unpacked under the `modules\` directory and run
+```
+libtbx.configure modules\dials_regression
+```
+The Windows console is awful for scrolling back (even after increasing buffers), so it is recommended to install `pytest-html` to generate HTML reports
+```
+conda install pytest-html
+```
+Now run DIALS tests
+```
+cd modules\dials
+pytest --regression --runslow -n auto --html=dials-report.html --self-contained-html
+```
+There are numerous failures, which we are working towards fixing
+```
+======== 45 failed, 943 passed, 2 skipped, 3 xfailed, 8 xpassed, 11 warnings, 160 errors in 281.21s (0:04:41) =========
+```
+Also run tests for dxtbx (which does not use `--runslow`)
+```
+cd ..
+cd modules\dxtbx
+pytest --regression -n auto --html=dxtbx-report.html --self-contained-html
+```
+This currently crashes Python during one test involving HDF5.
+
+![](https://i.imgur.com/LiTfx75.png)
+
+Apart from the crash, there are also some test failures:
+```
+============== 7 failed, 205 passed, 14 skipped, 3 xfailed, 233 warnings, 113 errors in 98.91s (0:01:38) ==============
+```
