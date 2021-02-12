@@ -72,7 +72,7 @@ Now run DIALS tests
 cd modules\dials
 pytest --regression --runslow -n auto --html=dials-report.html --self-contained-html
 ```
-There are numerous failures, which we are working towards fixing
+This command sometimes stalls after completing 96% of the tests, requiring Ctrl-C to exit. There are numerous failures, which we are working towards fixing
 ```
 ======== 45 failed, 943 passed, 2 skipped, 3 xfailed, 8 xpassed, 11 warnings, 160 errors in 281.21s (0:04:41) =========
 ```
@@ -88,5 +88,5 @@ This currently crashes Python during one test involving HDF5.
 
 Apart from the crash, there are also some test failures:
 ```
-============== 7 failed, 205 passed, 14 skipped, 3 xfailed, 233 warnings, 113 errors in 98.91s (0:01:38) ==============
+==================== 7 failed, 498 passed, 24 skipped, 3 xfailed, 237 warnings in 87.14s (0:01:27) ====================
 ```
