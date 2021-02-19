@@ -82,7 +82,7 @@ cd ..
 cd modules\dxtbx
 pytest --regression -n auto --html=dxtbx-report.html --self-contained-html
 ```
-This currently crashes Python during one test involving HDF5.
+This currently crashes Python during the test `test_dlsnxs2cbf.py`.
 
 ![](https://i.imgur.com/LiTfx75.png)
 
