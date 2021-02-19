@@ -55,10 +55,12 @@ Bootstrap success: update, base, build
 ```
 
 ## Tests
-Set up the DIALS environment in the console by running
+Set up the DIALS environment in a console by running
 ```
 dials.bat
 ```
+This current works in a `cmd.exe` console only, not in PowerShell.
+
 If you have access to the DIALS regression data, ensure this is unpacked under the `modules\` directory and run
 ```
 libtbx.configure modules\dials_regression
@@ -67,12 +69,12 @@ The Windows console is awful for scrolling back (even after increasing buffers),
 ```
 conda install pytest-html
 ```
-Now run DIALS tests
+Now run DIALS tests. There are sometimes problems with file locks while regression data are downloaded, leading to test failures with errors like `OSError: [Errno 36] Resource deadlock avoided`. It might be worth running the tests without `-n auto` the first time to try to download the required data sequentially. After that, the following commands _should_ work fine:
 ```
 cd modules\dials
 pytest --regression --runslow -n auto --html=dials-report.html --self-contained-html
 ```
-This command sometimes stalls after completing 96% of the tests, requiring Ctrl-C to exit. There are numerous failures, which we are working towards fixing
+This command sometimes stalls at the end of the test run, requiring Ctrl-C to exit. There are numerous failures, which we are working towards fixing
 ```
 ======== 45 failed, 943 passed, 2 skipped, 3 xfailed, 8 xpassed, 11 warnings, 160 errors in 281.21s (0:04:41) =========
 ```
@@ -88,5 +90,5 @@ To run tests that are skipped due to `xfail` markers, add `--runxfail` to the py
 
 There are also some test failures in tests that are expected to pass, but we are working on reducing this number:
 ```
-==================== 7 failed, 498 passed, 24 skipped, 3 xfailed, 237 warnings in 87.14s (0:01:27) ====================
+========================= 6 failed, 500 passed, 24 skipped, 4 xfailed, 237 warnings in 22.62s =========================
 ```
