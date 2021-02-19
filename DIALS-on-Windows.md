@@ -39,7 +39,7 @@ In addition the following options were selected:
 
 ## Build
 
-To build from the command line, use the "Developer Command Prompt for VS 2019", which has the environments set up correctly (there is also a PowerShell version, which was not tested here). In a fresh directory, obtain the `bootstrap.py` script:
+To build from the command line, use either the "Developer Command Prompt for VS 2019" or the "Developer PowerShell for VS 2019", which have the environments set up correctly. In a fresh directory, obtain the `bootstrap.py` script:
 
 ```
 wget -v https://raw.githubusercontent.com/dials/dials/master/installer/bootstrap.py -outfile bootstrap.py
@@ -82,11 +82,11 @@ cd ..
 cd modules\dxtbx
 pytest --regression -n auto --html=dxtbx-report.html --self-contained-html
 ```
-This currently crashes Python during the test `test_dlsnxs2cbf.py`.
+To run tests that are skipped due to `xfail` markers, add `--runxfail` to the pytest command. Note that this currently crashes Python during the test `test_dlsnxs2cbf.py`.
 
 ![](https://i.imgur.com/LiTfx75.png)
 
-Apart from the crash, there are also some test failures:
+There are also some test failures in tests that are expected to pass, but we are working on reducing this number:
 ```
 ==================== 7 failed, 498 passed, 24 skipped, 3 xfailed, 237 warnings in 87.14s (0:01:27) ====================
 ```
