@@ -49,12 +49,12 @@ and now simply run it with Python:
 ```
 python.exe .\bootstrap.py
 ```
-this should run to completion with the message
+If all is well, this should run to completion with the message:
 ```
 Bootstrap success: update, base, build
 ```
 
-## Tests
+## Adding regression data
 Set up the DIALS environment in a console by running
 ```
 dials.bat
@@ -65,30 +65,37 @@ If you have access to the DIALS regression data, ensure this is unpacked under t
 ```
 libtbx.configure modules\dials_regression
 ```
-The Windows console is awful for scrolling back (even after increasing buffers), so it is recommended to install `pytest-html` to generate HTML reports
+To update the build without running `bootstrap.py` again, change to the `build\` directory and enter:
+```
+libtbx.refresh
+libtbx.scons
+```
+## Tests
+The Windows console is awful for scrolling back (even after increasing buffers), so it is recommended to install `pytest-html` to generate HTML reports:
 ```
 conda install pytest-html
 ```
-Now run DIALS tests. There are sometimes problems with file locks while regression data are downloaded, leading to test failures with errors like `OSError: [Errno 36] Resource deadlock avoided`. It might be worth running the tests without `-n auto` the first time to try to download the required data sequentially. After that, the following commands _should_ work fine:
+Now run DIALS tests. There are sometimes problems with file locks while regression data are downloaded, leading to test failures with errors like `OSError: [Errno 36] Resource deadlock avoided`. It would seem sensible to run the first time through sequentially, however there appears also to be a problem if `pytest-xdist` is not used, that is if the `-n` flag is *not* passed, a test hangs indefinitely. It is unclear why, but passing `-n1` seems a safe approach. It is *not* recommended to install `pytest-sugar`. This produces broken console output on Windows.
 ```
 cd modules\dials
-pytest --regression --runslow -n auto --html=dials-report.html --self-contained-html
+pytest -n1 --regression --runslow --html=dials-report.html --self-contained-html
 ```
-This command sometimes stalls at the end of the test run, requiring Ctrl-C to exit. There are numerous failures, which we are working towards fixing
+This command sometimes stalls at the end of the test run, requiring Ctrl-C to exit. We are actively fixing problems brought up by test failures. As of 2021-02-22 the final output reads:
 ```
-======== 45 failed, 943 passed, 2 skipped, 3 xfailed, 8 xpassed, 11 warnings, 160 errors in 281.21s (0:04:41) =========
+======== 30 failed, 1118 passed, 5 skipped, 7 xfailed, 4 xpassed, 907 warnings, 1 error in 2537.29s (0:42:17) =========
 ```
-Also run tests for dxtbx (which does not use `--runslow`)
+Also run tests for dxtbx (which does not accept the `--runslow` option)
 ```
 cd ..
 cd modules\dxtbx
-pytest --regression -n auto --html=dxtbx-report.html --self-contained-html
+pytest -n1 --regression --html=dxtbx-report.html --self-contained-html
 ```
+Results as of 2021-02-22:
+```
+==================== 5 failed, 502 passed, 24 skipped, 4 xfailed, 228 warnings in 82.91s (0:01:22) ====================
+```
+
 To run tests that are skipped due to `xfail` markers, add `--runxfail` to the pytest command. Note that this currently crashes Python during the test `test_dlsnxs2cbf.py`.
 
 ![](https://i.imgur.com/LiTfx75.png)
 
-There are also some test failures in tests that are expected to pass, but we are working on reducing this number:
-```
-========================= 6 failed, 500 passed, 24 skipped, 4 xfailed, 237 warnings in 22.62s =========================
-```
