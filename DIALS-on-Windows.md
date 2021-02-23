@@ -75,12 +75,12 @@ The Windows console is awful for scrolling back (even after increasing buffers),
 ```
 conda install pytest-html
 ```
-Now run DIALS tests. There are sometimes problems with file locks while regression data are downloaded, leading to test failures with errors like `OSError: [Errno 36] Resource deadlock avoided`. It would seem sensible to run the first time through sequentially, however there appears also to be a problem if `pytest-xdist` is not used, that is if the `-n` flag is *not* passed, a test hangs indefinitely. It is unclear why, but passing `-n1` seems a safe approach. It is *not* recommended to install `pytest-sugar`. This produces broken console output on Windows.
+Now run DIALS tests. There are sometimes problems with file locks while regression data are downloaded, leading to test failures with errors like `OSError: [Errno 36] Resource deadlock avoided`. One way to try to avoid this issue is to run the tests sequentially the first time through rather than in parallel. However there appears also to be a problem if `pytest-xdist` is *not* used, that is if the `-n` flag is *not* passed, one test hangs indefinitely. It is unclear why this is the case, but we can work around it by passing `-n1`, which uses `pytest-xdist` but with just a single worker. It is *not* recommended to install `pytest-sugar`. This produces broken console output on Windows.
 ```
 cd modules\dials
 pytest -n1 --regression --runslow --html=dials-report.html --self-contained-html
 ```
-This command sometimes stalls at the end of the test run, requiring Ctrl-C to exit. We are actively fixing problems brought up by test failures. As of 2021-02-22 the final output reads:
+As of 2021-02-22 the final output reads:
 ```
 ======== 30 failed, 1118 passed, 5 skipped, 7 xfailed, 4 xpassed, 907 warnings, 1 error in 2537.29s (0:42:17) =========
 ```
