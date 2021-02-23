@@ -59,7 +59,7 @@ Set up the DIALS environment in a console by running
 ```
 dials.bat
 ```
-This current works in a `cmd.exe` console only, not in PowerShell.
+This currently works in a `cmd.exe` console only, not in PowerShell.
 
 If you have access to the DIALS regression data, ensure this is unpacked under the `modules\` directory and run
 ```
