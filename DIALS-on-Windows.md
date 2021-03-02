@@ -71,7 +71,7 @@ libtbx.refresh
 libtbx.scons
 ```
 ## Tests
-The Windows console is awful for scrolling back (even after increasing buffers), so it is recommended to install `pytest-html` to generate HTML reports:
+The Windows console using `conhost.exe` is awful for scrolling back (even after increasing buffers), so it is recommended to install `pytest-html` to generate HTML reports. The new [Windows Terminal](https://devblogs.microsoft.com/commandline/windows-terminal-1-0/) may provide a better experience, though we have not tested that yet.
 ```
 conda install pytest-html
 ```
@@ -80,9 +80,9 @@ Now run DIALS tests. There are sometimes problems with file locks while regressi
 cd modules\dials
 pytest -n1 --regression --runslow --html=dials-report.html --self-contained-html
 ```
-As of 2021-02-22 the final output reads:
+As of 2021-03-02 the final output reads:
 ```
-======== 30 failed, 1118 passed, 5 skipped, 7 xfailed, 4 xpassed, 907 warnings, 1 error in 2537.29s (0:42:17) =========
+============= 5 failed, 1143 passed, 5 skipped, 2 xfailed, 9 xpassed, 671 warnings in 2670.81s (0:44:30) ==============
 ```
 Also run tests for dxtbx (which does not accept the `--runslow` option)
 ```
@@ -90,9 +90,9 @@ cd ..
 cd modules\dxtbx
 pytest -n1 --regression --html=dxtbx-report.html --self-contained-html
 ```
-Results as of 2021-02-22:
+Results as of 2021-03-02:
 ```
-==================== 5 failed, 502 passed, 24 skipped, 4 xfailed, 228 warnings in 82.91s (0:01:22) ====================
+===================== 6 failed, 501 passed, 24 skipped, 4 xfailed, 227 warnings in 85.37s (0:01:25) ======================
 ```
 
 To run tests that are skipped due to `xfail` markers, add `--runxfail` to the pytest command. Note that this currently crashes Python during the test `test_dlsnxs2cbf.py`.
