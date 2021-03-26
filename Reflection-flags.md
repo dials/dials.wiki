@@ -40,4 +40,5 @@ Reflection flags should not be confused with [shoebox pixel masks](shoebox_pixel
 | `excluded_for_scaling`               | 1 << 24             | This reflection was excluded for any analysis in scaling due to being in some way unusable (not integrated, bad d-value etc)  | dials.scale  |  dials.scale |
 | `bad_for_scaling`                    | 1 << 22 \|<br>1 << 23 \|<br>1 << 24 | Composite: combination of the three scaling flags. A reflection with this flag should not be used in any post-scaling process |  dials.scale |  dials.scale, dials.export, dials.compute_ &nbsp;&nbsp;delta_cchalf |
 | `excluded_for_refinement`            | 1 << 25             | Reflection was explicitly excluded for experimental model refinement  | dials.refine  |   |
+| `scaled`                             | 1 << 26             | This reflection was determined to be a valid reflection during scaling and is suitable for post-scaling analysis and merging. |
 | `bad_for_refinement`                 | 1 << 17 \|<br>1 << 25 | Composite: either a `centroid_outlier` or otherwise `excluded_for_refinement` | dials.refine  | dials.integrate  |
