@@ -1,7 +1,11 @@
 DIALS version | Release&nbsp;date&nbsp; | End of &nbsp;&nbsp;&nbsp;&nbsp;Support&nbsp;&nbsp;&nbsp;&nbsp; | Notes
 --------------| ----------------------- | -------------- | -------
-**3.5**   | ~2021-05-24  |            | (planned release)
-3.4.4     | ~2021-05-10  |            | (planned release)
+**3.6** | 2021-08-16 | | (planned release)
+3.5.4   | 2021-07-26 | | (planned release)
+3.5.3   | 2021-07-12 | | (planned release)
+3.5.2   | 2021-06-28 | | (planned release)
+3.5.1   | 2021-06-14 | | (planned release)
+[**3.5**](https://github.com/dials/dials/releases/tag/v3.5.0) | 2021-05-27  |           |
 [3.4.3](https://github.com/dials/dials/releases/tag/v3.4.3)   | 2021-04-20 |            |
 [3.4.2](https://github.com/dials/dials/releases/tag/v3.4.2)   | 2021-04-12 |            |
 [3.4.1](https://github.com/dials/dials/releases/tag/v3.4.1)   | 2021-04-01 |            |
