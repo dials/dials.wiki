@@ -1,6 +1,6 @@
 DIALS version | Release&nbsp;date&nbsp; | End of &nbsp;&nbsp;&nbsp;&nbsp;Support&nbsp;&nbsp;&nbsp;&nbsp; | Notes
 --------------| ----------------------- | -------------- | -------
-**3.6** | 2021-08-16 | | (planned release)
+**3.6** | 2021-08-16 | | (planned release) Final version to support Python 3.6
 3.5.4   | 2021-07-26 | | (planned release)
 3.5.3   | 2021-07-12 | | (planned release)
 3.5.2   | 2021-06-28 | | (planned release)
