@@ -75,27 +75,27 @@ The Windows console using `conhost.exe` is awful for scrolling back (even after 
 ```
 conda install pytest-html
 ```
-Now run DIALS tests. There are sometimes problems with file locks while regression data are downloaded, leading to test failures with errors like `OSError: [Errno 36] Resource deadlock avoided`. One way to try to avoid this issue is to run the tests sequentially the first time through rather than in parallel. However there appears also to be a problem if `pytest-xdist` is *not* used, that is if the `-n` flag is *not* passed, one test hangs indefinitely. It is unclear why this is the case, but we can work around it by passing `-n1`, which uses `pytest-xdist` but with just a single worker. It is *not* recommended to install `pytest-sugar`. This produces broken console output on Windows.
+Now run DIALS tests. It is recommended to use `pytest-xdist`, by supplying the option `-n auto`. If `pytest-xdist` is *not* used, that is if the `-n` flag is *not* passed, one test may hang indefinitely, for unclear reasons. It is *not* recommended to install `pytest-sugar`. This produces broken console output on Windows.
 ```
 cd modules\dials
-pytest -n1 --regression --runslow --html=dials-report.html --self-contained-html
+pytest -n auto --regression --html=dials-report.html --self-contained-html
 ```
-As of 2021-03-02 the final output reads:
+As of 2021-06-11 the final output should read something like:
 ```
-============= 5 failed, 1143 passed, 5 skipped, 2 xfailed, 9 xpassed, 671 warnings in 2670.81s (0:44:30) ==============
+================================= 1 failed, 1169 passed, 4 skipped, 2 xfailed, 35 warnings in 510.24s (0:08:30) =================================
 ```
-Also run tests for dxtbx (which does not accept the `--runslow` option)
+Also run tests for dxtbx
 ```
 cd ..
 cd modules\dxtbx
-pytest -n1 --regression --html=dxtbx-report.html --self-contained-html
+pytest -n auto --regression --html=dxtbx-report.html --self-contained-html
 ```
-Results as of 2021-03-02:
+Results as of 2021-06-11:
 ```
-===================== 6 failed, 501 passed, 24 skipped, 4 xfailed, 227 warnings in 85.37s (0:01:25) ======================
+==================== 1 failed, 522 passed, 19 skipped, 4 xfailed, 61 warnings in 75.28s (0:01:15) =====================
 ```
 
-To run tests that are skipped due to `xfail` markers, add `--runxfail` to the pytest command. Note that this currently crashes Python during the test `test_dlsnxs2cbf.py`.
+This failure was in `tests\test_imageset.py`
 
 ![](https://i.imgur.com/LiTfx75.png)
 
