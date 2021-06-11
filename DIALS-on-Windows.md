@@ -97,5 +97,4 @@ Results as of 2021-06-11:
 
 This failure was in `tests\test_imageset.py`
 
-![](https://i.imgur.com/LiTfx75.png)
 
