@@ -76,6 +76,9 @@ The Windows console using `conhost.exe` is awful for scrolling back (even after 
 conda install pytest-html
 ```
 Now run DIALS tests. It is recommended to use `pytest-xdist`, by supplying the option `-n auto`. If `pytest-xdist` is *not* used, that is if the `-n` flag is *not* passed, one test may hang indefinitely, for unclear reasons. It is *not* recommended to install `pytest-sugar`. This produces broken console output on Windows.
+
+With the development version of DIALS current on 2021-07-08 the `pytest` dispatcher is no longer created. To work around that, use `dials.python -m pytest` in place of `pytest` below.
+
 ```
 cd modules\dials
 pytest -n auto --regression --html=dials-report.html --self-contained-html
