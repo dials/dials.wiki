@@ -83,9 +83,9 @@ Now run DIALS tests. It is recommended to use `pytest-xdist`, by supplying the o
 cd modules\dials
 pytest -n auto --regression --html=dials-report.html --self-contained-html
 ```
-As of 2021-06-11 the final output should read something like:
+As of 2021-07-08 the final output should read something like:
 ```
-================================= 1 failed, 1169 passed, 4 skipped, 2 xfailed, 35 warnings in 510.24s (0:08:30) =================================
+========================= 1173 passed, 4 skipped, 2 xfailed, 35 warnings in 410.24s (0:06:50) =========================
 ```
 Also run tests for dxtbx
 ```
@@ -99,5 +99,7 @@ Results as of 2021-06-11:
 ```
 
 This failure was in `tests\test_imageset.py`
+
+:warning: As of 2021-07-08 I get 13 test failures, not 1. I'm investigating why this is so.
 
 
