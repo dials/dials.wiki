@@ -1,5 +1,15 @@
 DIALS version | Release&nbsp;date&nbsp; | End of &nbsp;&nbsp;&nbsp;&nbsp;Support&nbsp;&nbsp;&nbsp;&nbsp; | Notes
 --------------| ----------------------- | -------------- | -------
+**3.9** | 2022-03-14 |  | (Planned release)
+3.8.5   | 2022-02-28 | | (Planned release)
+3.8.4   | 2022-02-14 | | (Planned release)
+3.8.3   | 2022-01-31 | | (Planned release)
+3.8.2   | 2022-01-17 | | (Planned release)
+3.8.1   | 2022-01-04 | | (Planned release)
+**3.8** | 2021-10-25 |  | (Planned release)
+3.7.3   | 2021-12-06 | | (Planned release)
+3.7.2   | 2021-11-22 | | (Planned release)
+3.7.1   | 2021-11-08 | | (Planned release)
 **3.7** | 2021-10-25 |  | (Planned release)
 3.6.4   | 2021-10-11 | | (Planned release)
 3.6.3   | 2021-09-27 | | (Planned release)
