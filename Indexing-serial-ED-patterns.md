@@ -15,5 +15,5 @@ Here is a list of algorithms we know about. We would like to benchmark these alg
 To index unknown samples one would require a unit cell determined externally by rotation data, or by analysis of virtual powder patterns. We need powder indexing algorithms in DIALS to deal with this second case.
 
 # Manual indexing
-Difficult indexing cases can be assisted by manual, visual indexing with a suitable GUI. This is demonstrated for the ED case by software such as RED. Programs such as `dials.reciprocal_lattice_viewer` and `dials.rs_mapper` already provide the means to view diffraction in reciprocal space. Inclusion of manual indexing tools will benefit challenging cases for both ED and X-ray diffraction, and both serial and rotation data collection.
+Difficult indexing cases can be assisted by manual, visual indexing with a suitable GUI. This is demonstrated for the ED case by software such as [RED](https://www.mmk.su.se/zou/electron-crystallography-software/rotation-electron-diffraction-red). Programs such as `dials.reciprocal_lattice_viewer` and `dials.rs_mapper` already provide the means to view diffraction in reciprocal space. Inclusion of manual indexing tools will benefit challenging cases for both ED and X-ray diffraction, and both serial and rotation data collection.
 
