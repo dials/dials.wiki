@@ -1,4 +1,4 @@
-There are various algorithms for indexing serial electron diffraction patterns. The very flat Ewald sphere in ED dictates that a snapshot diffraction pattern at a single orientation contains only two-dimensional information. Therefore, these algorithms require prior knowledge of the cell.
+There are various algorithms for indexing serial electron diffraction patterns. The very flat Ewald sphere in ED dictates that a snapshot diffraction pattern at a single orientation contains only two-dimensional information. Therefore, these algorithms usually require prior knowledge of the cell.
 
 Here is a list of algorithms we know about, for future benchmarking:
 
