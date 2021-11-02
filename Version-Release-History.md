@@ -5,13 +5,11 @@ DIALS version | Release&nbsp;date&nbsp; | End of &nbsp;&nbsp;&nbsp;&nbsp;Support
 3.8.3   | 2022-02-14 | | (Planned release)
 3.8.2   | 2022-01-31 | | (Planned release)
 3.8.1   | 2022-01-17 | | (Planned release)
-**3.8** | 2022-01-04 |  | (Planned release) Final version to support 3.7.
-3.7.3   | 2021-12-06 | | (Planned release)
-3.7.2   | 2021-11-22 | | (Planned release)
-3.7.1   | 2021-11-08 | | (Planned release)
-**3.7** | 2021-10-25 |  | (Planned release)
-3.6.4   | 2021-10-11 | | (Planned release)
-3.6.3   | 2021-09-27 | | (Planned release)
+**3.8** | 2022-01-04 |  | (Planned release) Final version to support 3.7. LTS.
+3.7.3   | 2021-12-13 | | (Planned release)
+3.7.2   | 2021-11-29 | | (Planned release)
+3.7.1   | 2021-11-15 | | (Planned release)
+[**3.7**](https://github.com/dials/dials/releases/tag/v3.7.0) | 2021-11-01 |  |
 [3.6.2](https://github.com/dials/dials/releases/tag/v3.6.2)   | 2021-09-21 | |
 [3.6.1](https://github.com/dials/dials/releases/tag/v3.6.1)   | 2021-09-06 | |
 [**3.6**](https://github.com/dials/dials/releases/tag/v3.6.0) | 2021-08-16 |             | Final version to support Python 3.6. Python 3.9 distributed by default.
