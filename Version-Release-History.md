@@ -8,7 +8,7 @@ DIALS version | Release&nbsp;date&nbsp; | End of &nbsp;&nbsp;&nbsp;&nbsp;Support
 **3.8** | 2022-01-04 |  | (Planned release) Final version to support 3.7. LTS.
 3.7.3   | 2021-12-13 | | (Planned release)
 3.7.2   | 2021-11-29 | | (Planned release)
-3.7.1   | 2021-11-15 | | (Planned release)
+[3.7.1](https://github.com/dials/dials/releases/tag/v3.7.1)   | 2021-11-17 | |
 [**3.7**](https://github.com/dials/dials/releases/tag/v3.7.0) | 2021-11-01 |  |
 [3.6.2](https://github.com/dials/dials/releases/tag/v3.6.2)   | 2021-09-21 | |
 [3.6.1](https://github.com/dials/dials/releases/tag/v3.6.1)   | 2021-09-06 | |
