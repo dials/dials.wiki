@@ -3,7 +3,7 @@ To run tests depending on external data files you need to install the [dials-dat
 For nicer test output you can further `libtbx.pip install pytest-sugar`.
 
 ### dials
-Go into the dials module directory and run ```pytest --regression --runslow -n auto```
+Go into the dials module directory and run ```pytest --regression -n auto```
 
 ### xia2
 Go into the xia2 module directory and run ```pytest --regression -n auto```
