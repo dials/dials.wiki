@@ -5,7 +5,7 @@ First install pyside2:
 libtbx.conda install -c conda-forge pyside2
 ```
 
-Clone the DUI2 repository:
+Clone the DUI2 repository...:
 ```
 git clone https://github.com/ccp4/DUI2.git
 ```
