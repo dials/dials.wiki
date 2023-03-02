@@ -42,7 +42,7 @@ In addition the following options were selected:
 To build from the command line, use either the "Developer Command Prompt for VS 2019" or the "Developer PowerShell for VS 2019", which have the environments set up correctly. In a fresh directory, obtain the `bootstrap.py` script. In PowerShell that can be done with this command:
 
 ```
-wget -v https://raw.githubusercontent.com/dials/dials/master/installer/bootstrap.py -outfile bootstrap.py
+wget -v https://raw.githubusercontent.com/dials/dials/main/installer/bootstrap.py -outfile bootstrap.py
 ```
 
 and now simply run it with Python:
