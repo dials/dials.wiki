@@ -65,8 +65,4 @@ Results as of 2023-07-11:
 ============================================= 740 passed, 21 skipped, 7 xfailed, 16 warnings in 111.80s (0:01:51) ==============================================
 ```
 
-This failure was in `tests\test_imageset.py`
-
-:warning: As of 2023-07-11 I get 13 test failures, not 1. I'm investigating why this is so.
-
 
