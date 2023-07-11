@@ -2,48 +2,14 @@ We are working towards full support for DIALS on Windows. This page provides ins
 
 ## Dependencies
 - Install git from https://git-scm.com/download/win
-- Install Python from the Microsoft Store, currently Python 3.9.1
-- Install Visual Studio 2019 Community edition from https://visualstudio.microsoft.com/vs/community/
+- Install Python from the Microsoft Store (I got Python 3.9.13)
+- Install Build Tools for Visual Studio 2019 (Microsoft Visual C++ 14.2), as linked from from https://wiki.python.org/moin/WindowsCompilers
 
-This was tested with VS2019 installer `vs_community__1719487712.1612278598.exe`. During set up select "Desktop development with C++". This provides:
-> :heavy_check_mark: C++ core desktop features
->
-> :heavy_check_mark: IntelliCode
-
-and a pre-selected list of optional extras:
-
-> :heavy_check_mark: MSVC v142 - VS 2019 C++ x64/x86 build tools (v14.28)
->
-> :heavy_check_mark: Windows 10 SDK (10.0.18362.0)
->
-> :heavy_check_mark: Just-In-Time debugger
->
-> :heavy_check_mark: C++ profiling tools
->
-> :heavy_check_mark: C++ CMake tools for Windows
->
-> :heavy_check_mark: C++ ATL for latest v142 build tools (x86 & x64)
->
-> :heavy_check_mark: Test Adapter for Boost.Test
->
-> :heavy_check_mark: Test Adapter for Google Test
->
-> :heavy_check_mark: Live Share
->
-> :heavy_check_mark: C++ AddressSanitizer (Experimental)
-
-In addition the following options were selected:
-> :heavy_check_mark: MSVC v141 - VS 2017 C++ x64/x86 build tools (v14.16)
->
-> :heavy_check_mark: MSVC v140 - VS 2015 C++ build tools (v14.00)
+During Visual Studio set up select "Desktop development with C++". I also selected the Windows 10 SDK.
 
 ## Build
 
-To build from the command line, use either the "Developer Command Prompt for VS 2019" or the "Developer PowerShell for VS 2019", which have the environments set up correctly. In a fresh directory, obtain the `bootstrap.py` script. In PowerShell that can be done with this command:
-
-```
-wget -v https://raw.githubusercontent.com/dials/dials/main/installer/bootstrap.py -outfile bootstrap.py
-```
+To build from the command line, use the "Select x64 Native Tools Command Prompt for VS 2019", which has the environment set up correctly. Obtain the `bootstrap.py` script from https://raw.githubusercontent.com/dials/dials/main/installer/bootstrap.py and put it in a fresh directory, which will be the parent directory of your build.
 
 and now simply run it with Python:
 ```
@@ -84,9 +50,9 @@ Now run DIALS tests. It is recommended to use `pytest-xdist`, by supplying the o
 cd modules\dials
 pytest -n auto --regression --html=dials-report.html --self-contained-html
 ```
-As of 2021-07-08 the final output should read something like:
+As of 2023-07-11 the final output should read something like:
 ```
-========================= 1173 passed, 4 skipped, 2 xfailed, 35 warnings in 410.24s (0:06:50) =========================
+=================================== 3 failed, 1370 passed, 5 skipped, 6 xfailed, 2 xpassed, 3 warnings in 799.34s (0:13:19) ====================================
 ```
 Also run tests for dxtbx
 ```
@@ -94,13 +60,13 @@ cd ..
 cd modules\dxtbx
 pytest -n auto --regression --html=dxtbx-report.html --self-contained-html
 ```
-Results as of 2021-06-11:
+Results as of 2023-07-11:
 ```
-==================== 1 failed, 522 passed, 19 skipped, 4 xfailed, 61 warnings in 75.28s (0:01:15) =====================
+============================================= 740 passed, 21 skipped, 7 xfailed, 16 warnings in 111.80s (0:01:51) ==============================================
 ```
 
 This failure was in `tests\test_imageset.py`
 
-:warning: As of 2021-07-08 I get 13 test failures, not 1. I'm investigating why this is so.
+:warning: As of 2023-07-11 I get 13 test failures, not 1. I'm investigating why this is so.
 
 
