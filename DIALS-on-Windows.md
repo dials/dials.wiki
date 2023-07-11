@@ -20,6 +20,9 @@ If all is well, this should run to completion with the message:
 Bootstrap success: update, base, build
 ```
 
+## Known issues
+Currently the `dials.reciprocal_lattice_viewer` does not work. See https://github.com/dials/dials/issues/2443
+
 ## Adding regression data
 Set up the DIALS environment in a console by running
 ```
