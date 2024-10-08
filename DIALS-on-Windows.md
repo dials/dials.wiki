@@ -20,8 +20,6 @@ If all is well, this should run to completion with the message:
 Bootstrap success: update, base, build
 ```
 
-## Known issues
-Currently the `dials.reciprocal_lattice_viewer` does not work. See https://github.com/dials/dials/issues/2443
 
 ## Adding regression data
 Set up the DIALS environment in a console by running
@@ -44,8 +42,6 @@ The Windows console using `conhost.exe` is awful for scrolling back (even after 
 ```
 conda install pytest-html
 ```
-
-:warning: There are problems with `pytest-html` version 3.2.0, explained here https://github.com/pytest-dev/pytest-html/issues/559. Until this is resolved, installing version 3.1.1 instead is recommended: `conda install pytest-html=3.1.1`
 
 Now run DIALS tests. It is recommended to use `pytest-xdist`, by supplying the option `-n auto`. If `pytest-xdist` is *not* used, that is if the `-n` flag is *not* passed, one test may hang indefinitely, for unclear reasons. It is *not* recommended to install `pytest-sugar`. This produces broken console output on Windows.
 
