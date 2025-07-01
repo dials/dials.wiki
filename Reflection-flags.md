@@ -1,7 +1,7 @@
 Within a reflection table, each reflection may have one or more flags to highlight key properties.
 The flags are simply stored as column of integers.
 In its binary representation, each bit of the integer value for a given reflection corresponds to a specific flag label.
-The assignment of bit values to specific labels is in [`array_family/reflection_table.h`](/dials/dials/blob/main/array_family/reflection_table.h#L104).
+The assignment of bit values to specific labels is in [`array_family/reflection_table.h`](/dials/dials/blob/main/src/dials/array_family/reflection_table.h#L80).
 Each flag has a somewhat human-readable representation as a flags type, defined in [`array_family/boost_python/flex_reflection_table.cc`](/dials/dials/blob/main/array_family/boost_python/flex_reflection_table.cc#L1016-L1018).
 In addition, certain combinations of flags are grouped as composite flags.
 
