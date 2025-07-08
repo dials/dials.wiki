@@ -19,15 +19,15 @@ Reflection flags should not be confused with [shoebox pixel masks](shoebox_pixel
 | `dont_integrate`                     | 1 << 7              | The reflection is not to be used for integration. | dials.integrate  | dials.integrate  |
 | `integrated_sum`                     | 1 << 8              | The reflection is integrated using summation.  | dials.indexed_as_integrated, dials.integrate, dials.reindex  | dials.anvil_correction, dials.integrate, dials.report  |
 | `integrated_prf`                     | 1 << 9              | The reflection is integrated using profile-fitting.  | dials.import_xds, dials.integrate  | dials.integrate, dials.report, dials.scale  |
-| `integrated`                         | 1 << 8 \|<br>1 << 9 | Composite: The reflection is integrated using summation _and_ profile-fitting.   | dials.import_xds, dials.scale  | dials.anvil_correction, dials.detect_blanks, dials.integrate, dials.report, dials.scale, dials.two_theta_refine  |
-| `overloaded`                         | 1 << 10             | The pixel is overloaded.  | dials/flex_ext.py  | dials.refine, dials.report  |
+| `integrated`                         | 1 << 8 \|<br>1 << 9 | Composite: The reflection is integrated using summation _or_ profile-fitting.   | dials.import_xds, dials.scale  | dials.anvil_correction, dials.detect_blanks, dials.integrate, dials.report, dials.scale, dials.two_theta_refine  |
+| `overloaded`                         | 1 << 10             | The spot is overloaded.  | dials/flex_ext.py  | dials.refine, dials.report  |
 | `overlapped_bg`                      | 1 << 11             | The background overlaps other shoebox(es). | -  | -  |
 | `overlapped_fg`                      | 1 << 12             | The foreground overlaps other shoebox(es). | -  | -  |
 | `in_powder_ring`                     | 1 << 13             | The spot is in a powder ring.  | dials.integrate  | dials.filter_reflections, dials.integrate, dials.report  |
 | `foreground_includes_bad_pixels`     | 1 << 14             | The foreground includes bad pixels.  | dials/flex_ext.py | dials.integrate, dials.report  |
 | `background_includes_bad_pixels`     | 1 << 15             | The background includes bad pixels.  | dials/flex_ext.py  | dials.report  |
-| `includes_bad_pixels`                | 1 << 14 \|<br>1 << 15 | Composite: The foreground _and_ background both include bad pixels. | -  | -  |
-| `bad_shoebox`<br>Alias: `bad_spot`                        | 1 << 10 \|<br>1 << 11 \|<br>1 << 12 \|<br>1 << 13 \|<br>1 << 14 \|<br>1 << 15 | Composite: The pixel is overloaded _and_ the background _and_ foreground overlap other shoebox(es) _and_ the spot is in a powder ring _and_ the foreground _and_ background both include bad pixels. | -  | -  |
+| `includes_bad_pixels`                | 1 << 14 \|<br>1 << 15 | Composite: The foreground _or_ background both include bad pixels. | -  | -  |
+| `bad_shoebox`<br>Alias: `bad_spot`                        | 1 << 10 \|<br>1 << 11 \|<br>1 << 12 \|<br>1 << 13 \|<br>1 << 14 \|<br>1 << 15 | Composite: The pixel is overloaded, _or_ the background or foreground overlap other shoebox(es), _or_ the spot is in a powder ring, _or_ the foreground or background include bad pixels. | -  | -  |
 | `used_in_modelling`                  | 1 << 16             |   | -  | dials.integrate  |
 | `centroid_outlier`                   | 1 << 17             | The deviation between predicted and observed centroids is detected to be an outlier  | dials.refine  | dials.reciprocal_lattice_viewer  |
 | `failed_during_background_modelling` | 1 << 18             | The reflection failed the background modelling stage.  | dials/flex_ext.py  | dials.report  |
