@@ -1,8 +1,8 @@
-Within a shoebox, each pixel may have one or more flags to highlight key properties.
-The flags are simply stored as column of integers.
-In its binary representation, each bit of the integer value for a given pixel corresponds to a specific flag label.
+Within a shoebox, each pixel may have one or more masks to highlight key properties.
+The masks are simply stored as column of integers.
+In its binary representation, each bit of the integer value for a given pixel corresponds to a specific mask label.
 The assignment of bit values to specific labels is in [`model/data/mask_code.h`](/dials/dials/blob/main/src/dials/model/data/mask_code.h#L25-L32).
-Each flag has a somewhat human-readable representation as a flags type, defined in [`algorithms/shoebox/boost_python/mask_code.cc`](/dials/dials/blob/main/src/dials/algorithms/shoebox/boost_python/mask_code.cc#L19-L27).
+Each mask has a somewhat human-readable representation as a mask type, defined in [`algorithms/shoebox/boost_python/mask_code.cc`](/dials/dials/blob/main/src/dials/algorithms/shoebox/boost_python/mask_code.cc#L19-L27).
 
 Shoebox pixel masks should not be confused with [reflection flags](Reflection-flags), which denote properties of reflections within a reflection table.
 
