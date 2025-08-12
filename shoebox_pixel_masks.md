@@ -6,7 +6,7 @@ Each mask has a somewhat human-readable representation as a mask type, defined i
 
 Shoebox pixel masks should not be confused with [reflection flags](Reflection-flags), which denote properties of reflections within a reflection table.
 
-| Flag name     |  &nbsp;&nbsp;&nbsp;Value&nbsp;&nbsp;&nbsp; | Meaning | Commonly set by | Commonly queried by |
+| Mask name     |  &nbsp;&nbsp;&nbsp;Value&nbsp;&nbsp;&nbsp; | Meaning | Commonly set by | Commonly queried by |
 | ------------------------------------ |:-------------------:| ------- | --------------- | ------------------- |
 | `Valid`                          | 1 << 0              | The pixel belongs to this reflection and is not a bad pixel.  |   |   |
 | `Background`                           | 1 << 1              | The pixel is in the background.  |   |   |
