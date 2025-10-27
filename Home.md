@@ -2,6 +2,8 @@ Development
 -----------
 [[How do I get my commit into the next point release?]]
 
+[[Exploring test failures after an update]]
+
 Release process
 ----------------
 Repositories
